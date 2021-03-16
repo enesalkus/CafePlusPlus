@@ -1,0 +1,15 @@
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\bin\Debug\netcoreapp3.1\CafePlusPlus.exe
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\bin\Debug\netcoreapp3.1\CafePlusPlus.deps.json
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\bin\Debug\netcoreapp3.1\CafePlusPlus.runtimeconfig.json
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\bin\Debug\netcoreapp3.1\CafePlusPlus.runtimeconfig.dev.json
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\bin\Debug\netcoreapp3.1\CafePlusPlus.dll
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\bin\Debug\netcoreapp3.1\CafePlusPlus.pdb
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.csprojAssemblyReference.cache
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.AssemblyInfoInputs.cache
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.AssemblyInfo.cs
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.csproj.CoreCompileInputs.cache
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.dll
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.pdb
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.genruntimeconfig.cache
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.csproj.GenerateResource.cache
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.CafePlusPlus.resources
