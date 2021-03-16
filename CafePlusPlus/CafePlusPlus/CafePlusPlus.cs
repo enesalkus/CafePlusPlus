@@ -58,7 +58,8 @@ namespace CafePlusPlus
                                     Genel.Sifre = item.Name;
                                     Genel.AdSoyad = item.Value.ToString().Split(';')[0];
                                     //yuvarlakForm();
-                                    MessageBox.Show(Genel.AdSoyad + " " + Genel.Sifre);
+                                    Masalar m = new Masalar();
+                                    Hide(); m.Show();
                                     //Hoşgeldin.Text = "Hoş Geldin, " + Genel.AdSoyad + "!\nGiriş Yapılıyor..";
                                 }
                             }

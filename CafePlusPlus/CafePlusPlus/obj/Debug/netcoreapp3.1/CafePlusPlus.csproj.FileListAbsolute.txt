@@ -38,3 +38,4 @@ C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\bin\Debug\ne
 C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\bin\Debug\netcoreapp3.1\runtimes\win\lib\netcoreapp2.1\System.Security.Principal.Windows.dll
 C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\bin\Debug\netcoreapp3.1\runtimes\win\lib\netcoreapp3.0\System.Windows.Extensions.dll
 C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.csproj.CopyComplete
+C:\Users\NS\Documents\GitHub\CafePlusPlus\CafePlusPlus\CafePlusPlus\obj\Debug\netcoreapp3.1\CafePlusPlus.Masalar.resources

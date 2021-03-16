@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--KafePlusPlus 2020 by Algoritech-->
+<Ayarlar>
+  <GenelAyarlar>
+    <KafeAdi>KafePlusPlus 2020</KafeAdi>
+    <KafeIsim>KafePlusPlus 2020</KafeIsim>
+    <KafeLogo />
+    <KafeLogoYol>C:\</KafeLogoYol>
+    <MasaBoyutlari>x72</MasaBoyutlari>
+    <AracCubugu>On</AracCubugu>
+    <SifresizMasa>Off</SifresizMasa>
+    <EkranKlavyesi>On</EkranKlavyesi>
+    <UrunIkonlari>On</UrunIkonlari>
+    <UyariSuresi>20 dakika</UyariSuresi>
+  </GenelAyarlar>
+</Ayarlar>
