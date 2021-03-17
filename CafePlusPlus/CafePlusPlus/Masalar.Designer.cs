@@ -33,7 +33,6 @@ namespace CafePlusPlus
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Masalar));
             this.YanPanel = new System.Windows.Forms.Panel();
             this.Cikis = new System.Windows.Forms.Button();
-            this.MenuResimler = new System.Windows.Forms.ImageList(this.components);
             this.Bilgi = new System.Windows.Forms.Button();
             this.Ayarlar = new System.Windows.Forms.Button();
             this.Ekran = new System.Windows.Forms.Button();
@@ -41,6 +40,7 @@ namespace CafePlusPlus
             this.OrtakMasa = new System.Windows.Forms.Button();
             this.MasaTasi = new System.Windows.Forms.Button();
             this.AcilirMenu = new System.Windows.Forms.Button();
+            this.MenuResimler = new System.Windows.Forms.ImageList(this.components);
             this.UstPanel = new System.Windows.Forms.Panel();
             this.MenuGorunurluk = new System.Windows.Forms.Button();
             this.Logo = new System.Windows.Forms.PictureBox();
@@ -99,7 +99,6 @@ namespace CafePlusPlus
             this.Cikis.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.Cikis.ForeColor = System.Drawing.SystemColors.ControlLight;
             this.Cikis.ImageKey = "cikis.png";
-            this.Cikis.ImageList = this.MenuResimler;
             this.Cikis.Location = new System.Drawing.Point(9, 402);
             this.Cikis.Name = "Cikis";
             this.Cikis.Size = new System.Drawing.Size(50, 50);
@@ -107,6 +106,114 @@ namespace CafePlusPlus
             this.Cikis.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.Cikis.UseVisualStyleBackColor = true;
             this.Cikis.Click += new System.EventHandler(this.Cikis_Click);
+            // 
+            // Bilgi
+            // 
+            this.Bilgi.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
+            this.Bilgi.FlatAppearance.BorderSize = 0;
+            this.Bilgi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Bilgi.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.Bilgi.ForeColor = System.Drawing.SystemColors.ControlLight;
+            this.Bilgi.ImageKey = "bilgi.png";
+            this.Bilgi.Location = new System.Drawing.Point(9, 346);
+            this.Bilgi.Name = "Bilgi";
+            this.Bilgi.Size = new System.Drawing.Size(50, 50);
+            this.Bilgi.TabIndex = 0;
+            this.Bilgi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.Bilgi.UseVisualStyleBackColor = true;
+            // 
+            // Ayarlar
+            // 
+            this.Ayarlar.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
+            this.Ayarlar.FlatAppearance.BorderSize = 0;
+            this.Ayarlar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Ayarlar.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.Ayarlar.ForeColor = System.Drawing.SystemColors.ControlLight;
+            this.Ayarlar.ImageKey = "ayarlar.png";
+            this.Ayarlar.Location = new System.Drawing.Point(9, 290);
+            this.Ayarlar.Name = "Ayarlar";
+            this.Ayarlar.Size = new System.Drawing.Size(50, 50);
+            this.Ayarlar.TabIndex = 0;
+            this.Ayarlar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.Ayarlar.UseVisualStyleBackColor = true;
+            // 
+            // Ekran
+            // 
+            this.Ekran.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
+            this.Ekran.FlatAppearance.BorderSize = 0;
+            this.Ekran.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Ekran.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.Ekran.ForeColor = System.Drawing.SystemColors.ControlLight;
+            this.Ekran.ImageKey = "kucult.png";
+            this.Ekran.Location = new System.Drawing.Point(9, 234);
+            this.Ekran.Name = "Ekran";
+            this.Ekran.Size = new System.Drawing.Size(50, 50);
+            this.Ekran.TabIndex = 0;
+            this.Ekran.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.Ekran.UseVisualStyleBackColor = true;
+            this.Ekran.Click += new System.EventHandler(this.Ekran_Click);
+            // 
+            // Istatistik
+            // 
+            this.Istatistik.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
+            this.Istatistik.FlatAppearance.BorderSize = 0;
+            this.Istatistik.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Istatistik.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.Istatistik.ForeColor = System.Drawing.SystemColors.ControlLight;
+            this.Istatistik.ImageKey = "istatistik.png";
+            this.Istatistik.Location = new System.Drawing.Point(9, 178);
+            this.Istatistik.Name = "Istatistik";
+            this.Istatistik.Size = new System.Drawing.Size(50, 50);
+            this.Istatistik.TabIndex = 0;
+            this.Istatistik.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.Istatistik.UseVisualStyleBackColor = true;
+            // 
+            // OrtakMasa
+            // 
+            this.OrtakMasa.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
+            this.OrtakMasa.FlatAppearance.BorderSize = 0;
+            this.OrtakMasa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.OrtakMasa.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.OrtakMasa.ForeColor = System.Drawing.SystemColors.ControlLight;
+            this.OrtakMasa.ImageKey = "ortak_masa.png";
+            this.OrtakMasa.Location = new System.Drawing.Point(9, 122);
+            this.OrtakMasa.Name = "OrtakMasa";
+            this.OrtakMasa.Size = new System.Drawing.Size(50, 50);
+            this.OrtakMasa.TabIndex = 0;
+            this.OrtakMasa.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.OrtakMasa.UseVisualStyleBackColor = true;
+            // 
+            // MasaTasi
+            // 
+            this.MasaTasi.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
+            this.MasaTasi.FlatAppearance.BorderSize = 0;
+            this.MasaTasi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.MasaTasi.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.MasaTasi.ForeColor = System.Drawing.SystemColors.ControlLight;
+            this.MasaTasi.ImageKey = "masa_tasi.png";
+            this.MasaTasi.Location = new System.Drawing.Point(9, 66);
+            this.MasaTasi.Name = "MasaTasi";
+            this.MasaTasi.Size = new System.Drawing.Size(50, 50);
+            this.MasaTasi.TabIndex = 0;
+            this.MasaTasi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.MasaTasi.UseVisualStyleBackColor = true;
+            this.MasaTasi.Click += new System.EventHandler(this.MasaTasi_Click);
+            // 
+            // AcilirMenu
+            // 
+            this.AcilirMenu.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
+            this.AcilirMenu.FlatAppearance.BorderSize = 0;
+            this.AcilirMenu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.AcilirMenu.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.AcilirMenu.ForeColor = System.Drawing.SystemColors.ControlLight;
+            this.AcilirMenu.Image = ((System.Drawing.Image)(resources.GetObject("AcilirMenu.Image")));
+            this.AcilirMenu.ImageKey = "(yok)";
+            this.AcilirMenu.Location = new System.Drawing.Point(9, 10);
+            this.AcilirMenu.Name = "AcilirMenu";
+            this.AcilirMenu.Size = new System.Drawing.Size(50, 50);
+            this.AcilirMenu.TabIndex = 0;
+            this.AcilirMenu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.AcilirMenu.UseVisualStyleBackColor = true;
             // 
             // MenuResimler
             // 
@@ -124,120 +231,6 @@ namespace CafePlusPlus
             this.MenuResimler.Images.SetKeyName(8, "masa_tasi.png");
             this.MenuResimler.Images.SetKeyName(9, "menu.png");
             this.MenuResimler.Images.SetKeyName(10, "ortak_masa.png");
-            // 
-            // Bilgi
-            // 
-            this.Bilgi.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
-            this.Bilgi.FlatAppearance.BorderSize = 0;
-            this.Bilgi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Bilgi.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.Bilgi.ForeColor = System.Drawing.SystemColors.ControlLight;
-            this.Bilgi.ImageKey = "bilgi.png";
-            this.Bilgi.ImageList = this.MenuResimler;
-            this.Bilgi.Location = new System.Drawing.Point(9, 346);
-            this.Bilgi.Name = "Bilgi";
-            this.Bilgi.Size = new System.Drawing.Size(50, 50);
-            this.Bilgi.TabIndex = 0;
-            this.Bilgi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.Bilgi.UseVisualStyleBackColor = true;
-            // 
-            // Ayarlar
-            // 
-            this.Ayarlar.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
-            this.Ayarlar.FlatAppearance.BorderSize = 0;
-            this.Ayarlar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Ayarlar.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.Ayarlar.ForeColor = System.Drawing.SystemColors.ControlLight;
-            this.Ayarlar.ImageKey = "ayarlar.png";
-            this.Ayarlar.ImageList = this.MenuResimler;
-            this.Ayarlar.Location = new System.Drawing.Point(9, 290);
-            this.Ayarlar.Name = "Ayarlar";
-            this.Ayarlar.Size = new System.Drawing.Size(50, 50);
-            this.Ayarlar.TabIndex = 0;
-            this.Ayarlar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.Ayarlar.UseVisualStyleBackColor = true;
-            // 
-            // Ekran
-            // 
-            this.Ekran.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
-            this.Ekran.FlatAppearance.BorderSize = 0;
-            this.Ekran.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Ekran.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.Ekran.ForeColor = System.Drawing.SystemColors.ControlLight;
-            this.Ekran.ImageKey = "kucult.png";
-            this.Ekran.ImageList = this.MenuResimler;
-            this.Ekran.Location = new System.Drawing.Point(9, 234);
-            this.Ekran.Name = "Ekran";
-            this.Ekran.Size = new System.Drawing.Size(50, 50);
-            this.Ekran.TabIndex = 0;
-            this.Ekran.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.Ekran.UseVisualStyleBackColor = true;
-            this.Ekran.Click += new System.EventHandler(this.Ekran_Click);
-            // 
-            // Istatistik
-            // 
-            this.Istatistik.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
-            this.Istatistik.FlatAppearance.BorderSize = 0;
-            this.Istatistik.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Istatistik.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.Istatistik.ForeColor = System.Drawing.SystemColors.ControlLight;
-            this.Istatistik.ImageKey = "istatistik.png";
-            this.Istatistik.ImageList = this.MenuResimler;
-            this.Istatistik.Location = new System.Drawing.Point(9, 178);
-            this.Istatistik.Name = "Istatistik";
-            this.Istatistik.Size = new System.Drawing.Size(50, 50);
-            this.Istatistik.TabIndex = 0;
-            this.Istatistik.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.Istatistik.UseVisualStyleBackColor = true;
-            // 
-            // OrtakMasa
-            // 
-            this.OrtakMasa.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
-            this.OrtakMasa.FlatAppearance.BorderSize = 0;
-            this.OrtakMasa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.OrtakMasa.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.OrtakMasa.ForeColor = System.Drawing.SystemColors.ControlLight;
-            this.OrtakMasa.ImageKey = "ortak_masa.png";
-            this.OrtakMasa.ImageList = this.MenuResimler;
-            this.OrtakMasa.Location = new System.Drawing.Point(9, 122);
-            this.OrtakMasa.Name = "OrtakMasa";
-            this.OrtakMasa.Size = new System.Drawing.Size(50, 50);
-            this.OrtakMasa.TabIndex = 0;
-            this.OrtakMasa.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.OrtakMasa.UseVisualStyleBackColor = true;
-            // 
-            // MasaTasi
-            // 
-            this.MasaTasi.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
-            this.MasaTasi.FlatAppearance.BorderSize = 0;
-            this.MasaTasi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.MasaTasi.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.MasaTasi.ForeColor = System.Drawing.SystemColors.ControlLight;
-            this.MasaTasi.ImageKey = "masa_tasi.png";
-            this.MasaTasi.ImageList = this.MenuResimler;
-            this.MasaTasi.Location = new System.Drawing.Point(9, 66);
-            this.MasaTasi.Name = "MasaTasi";
-            this.MasaTasi.Size = new System.Drawing.Size(50, 50);
-            this.MasaTasi.TabIndex = 0;
-            this.MasaTasi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.MasaTasi.UseVisualStyleBackColor = true;
-            this.MasaTasi.Click += new System.EventHandler(this.MasaTasi_Click);
-            // 
-            // AcilirMenu
-            // 
-            this.AcilirMenu.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
-            this.AcilirMenu.FlatAppearance.BorderSize = 0;
-            this.AcilirMenu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.AcilirMenu.Font = new System.Drawing.Font("Century Gothic", 13.09091F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.AcilirMenu.ForeColor = System.Drawing.SystemColors.ControlLight;
-            this.AcilirMenu.ImageKey = "menu.png";
-            this.AcilirMenu.ImageList = this.MenuResimler;
-            this.AcilirMenu.Location = new System.Drawing.Point(9, 10);
-            this.AcilirMenu.Name = "AcilirMenu";
-            this.AcilirMenu.Size = new System.Drawing.Size(50, 50);
-            this.AcilirMenu.TabIndex = 0;
-            this.AcilirMenu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.AcilirMenu.UseVisualStyleBackColor = true;
             // 
             // UstPanel
             // 
