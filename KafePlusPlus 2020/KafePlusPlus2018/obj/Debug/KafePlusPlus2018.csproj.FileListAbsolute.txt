@@ -1,0 +1,48 @@
+c:\users\enes\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\KafePlusPlus2018.exe.config
+c:\users\enes\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\KafePlusPlus2018.exe
+c:\users\enes\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\KafePlusPlus2018.pdb
+c:\users\enes\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.csprojResolveAssemblyReference.cache
+c:\users\enes\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.AnaMenu.resources
+c:\users\enes\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.Giris.resources
+c:\users\enes\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.Properties.Resources.resources
+c:\users\enes\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.csproj.GenerateResource.Cache
+c:\users\enes\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.exe
+c:\users\enes\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.pdb
+C:\Users\ENES\documents\visual studio 2015\Projects\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.Masa.resources
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\KafePlusPlus2018.exe.config
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.exe
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.pdb
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\KafePlusPlus2018.exe
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\KafePlusPlus2018.pdb
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.csprojResolveAssemblyReference.cache
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.AnaMenu.resources
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.Giris.resources
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.Masa.resources
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.Properties.Resources.resources
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.csproj.GenerateResource.Cache
+C:\Users\Enes\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.KullaniciPaneli.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\mscorlib.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\System.Net.Http.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\System.Net.Http.xml
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\tr\mscorlib.resources.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\tr\System.Net.Http.resources.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\normidna.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\normnfc.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\normnfd.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\normnfkc.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\normnfkd.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.csprojResolveAssemblyReference.cache
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.AnaMenu.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.Giris.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.KullaniciPaneli.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.Masa.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2018.csproj.GenerateResource.Cache
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.pdb
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Properties.Resources.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+C:\Users\ogrenci\Desktop\KafePlusPlus2018\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb

@@ -1,0 +1,159 @@
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.pdb
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\mscorlib.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\System.Net.Http.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\System.Net.Http.xml
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\tr\mscorlib.resources.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\tr\System.Net.Http.resources.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\normidna.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\normnfc.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\normnfd.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\normnfkc.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\normnfkd.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csprojResolveAssemblyReference.cache
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.AnaMenu.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Giris.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.KullaniciPaneli.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Masa.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Properties.Resources.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.GenerateResource.Cache
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+C:\Users\ogrenci\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.pdb
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csprojResolveAssemblyReference.cache
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.AnaMenu.resources
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Giris.resources
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.KullaniciPaneli.resources
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Masa.resources
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Properties.Resources.resources
+C:\Users\ENES\Desktop\KafePlusPlus2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.GenerateResource.Cache
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.pdb
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csprojResolveAssemblyReference.cache
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.AnaMenu.resources
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Giris.resources
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.KullaniciPaneli.resources
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Masa.resources
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Properties.Resources.resources
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.GenerateResource.Cache
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.pdb
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csprojResolveAssemblyReference.cache
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.AnaMenu.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Giris.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.KullaniciPaneli.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Masa.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Properties.Resources.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.GenerateResource.Cache
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.OrtakMasaPaneli.resources
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\mscorlib.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\System.Net.Http.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\System.Net.Http.xml
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\tr\mscorlib.resources.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\tr\System.Net.Http.resources.dll
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\normidna.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\normnfc.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\normnfd.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\normnfkc.nlp
+C:\Users\ogrenci\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\normnfkd.nlp
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.OrtakMasaPaneli.resources
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Ayarlar.resources
+C:\Users\ENES\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Istatistikler.resources
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.pdb
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csprojResolveAssemblyReference.cache
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.AnaMenu.resources
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Ayarlar.resources
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Giris.resources
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Istatistikler.resources
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.KullaniciPaneli.resources
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Masa.resources
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.OrtakMasaPaneli.resources
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Properties.Resources.resources
+C:\Users\EnesAlkus\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.GenerateResource.Cache
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.pdb
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csprojResolveAssemblyReference.cache
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.AnaMenu.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Ayarlar.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Giris.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.KullaniciPaneli.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Masa.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.OrtakMasaPaneli.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Properties.Resources.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.GenerateResource.Cache
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csprojResolveAssemblyReference.cache
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.pdb
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.AnaMenu.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Ayarlar.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Giris.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.KullaniciPaneli.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Masa.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.OrtakMasaPaneli.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Properties.Resources.resources
+C:\Users\W10\Desktop\KafePlusPlus 2019 - Kopya\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.GenerateResource.Cache
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.pdb
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csprojAssemblyReference.cache
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.AnaMenu.resources
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Ayarlar.resources
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Giris.resources
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.KullaniciPaneli.resources
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Masa.resources
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.OrtakMasaPaneli.resources
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Properties.Resources.resources
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.GenerateResource.cache
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+D:\Masaüstü\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csprojAssemblyReference.cache
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.AnaMenu.resources
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Ayarlar.resources
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Giris.resources
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.KullaniciPaneli.resources
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Masa.resources
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.OrtakMasaPaneli.resources
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.GenerateResource.cache
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.CoreCompileInputs.cache
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe.config
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.exe
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2019.pdb
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csprojAssemblyReference.cache
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.AnaMenu.resources
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Ayarlar.resources
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Giris.resources
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.KullaniciPaneli.resources
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Masa.resources
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.OrtakMasaPaneli.resources
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.Properties.Resources.resources
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.GenerateResource.cache
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.csproj.CoreCompileInputs.cache
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.exe
+C:\Users\enesa\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2019.pdb
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2020.exe.config
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2020.exe
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\bin\Debug\KafePlusPlus2020.pdb
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2020.Properties.Resources.resources
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2020.exe
+C:\Users\enesa\Desktop\KafePlusPlus 2019\KafePlusPlus2018\obj\Debug\KafePlusPlus2020.pdb
