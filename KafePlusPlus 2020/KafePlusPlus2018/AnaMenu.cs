@@ -243,17 +243,17 @@ namespace KafePlusPlus2019
                         }
                         else
                         {
+                            //MasaSayaci.Enabled = true;
                             string kim = bag.HashGet("Yonetim", kimvar).ToString().Split(';')[0];
                             if (kim == "") kim = "Bilinmeyen Kullanıcı";
                             MessageBox.Show("Açmak istediğiniz masa '" + kim + "' tarafından kullanılıyor.\nLütfen kullanıcının masadan çıkış yapmasını bekleyin.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }
                         break;
                     }
+                    //else MasaSayaci.Enabled = true;
                 }
             }
             renkGetir();
-            MasaSayaci.Enabled = true;
-
         }
 
         private void AcilirMenu_Click(object sender, EventArgs e)

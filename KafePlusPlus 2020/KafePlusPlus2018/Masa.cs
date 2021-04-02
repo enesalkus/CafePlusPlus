@@ -71,6 +71,8 @@ namespace KafePlusPlus2019
         OleDbConnection conn = new OleDbConnection(Genel.Baglanti);
         OleDbCommand cmd = new OleDbCommand(); OleDbDataReader dr;
         ArrayList menuler = new ArrayList();
+        Dictionary<string, string> kategorilerDB = new Dictionary<string, string>();
+        Dictionary<string, string> urunlerDB = new Dictionary<string, string>();
 
         void menuDoldur()
         {
@@ -86,14 +88,34 @@ namespace KafePlusPlus2019
             //    else
             //        ListMenu.Items[ListMenu.Items.Count - 1].ImageKey = "Hata.png";
             //}
-            foreach (var item in bag.HashGetAll("Kategoriler"))
+            if (kategorilerDB.Count > 0)
             {
-                string icon = item.Value.ToString().Split(';')[0];
-                ListMenu.Items.Add(item.Name);
-                if (ResimListesi1.Images.ContainsKey(icon))
-                    ListMenu.Items[ListMenu.Items.Count - 1].ImageKey = icon;
-                else
-                    ListMenu.Items[ListMenu.Items.Count - 1].ImageKey = "Hata.png";
+                foreach (var item in kategorilerDB)
+                {
+                    string icon = item.Value.ToString().Split(';')[0];
+                    ListMenu.Items.Add(item.Key);
+                    if (ResimListesi1.Images.ContainsKey(icon))
+                        ListMenu.Items[ListMenu.Items.Count - 1].ImageKey = icon;
+                    else
+                        ListMenu.Items[ListMenu.Items.Count - 1].ImageKey = "Hata.png";
+                }
+            }
+            else
+            {
+                foreach (var item in bag.HashGetAll("Kategoriler"))
+                {
+                    kategorilerDB[item.Name] = item.Value;
+                    string icon = item.Value.ToString().Split(';')[0];
+                    ListMenu.Items.Add(item.Name);
+                    if (ResimListesi1.Images.ContainsKey(icon))
+                        ListMenu.Items[ListMenu.Items.Count - 1].ImageKey = icon;
+                    else
+                        ListMenu.Items[ListMenu.Items.Count - 1].ImageKey = "Hata.png";
+                }
+                foreach (var item in bag.HashGetAll("Urunler"))
+                {
+                    urunlerDB[item.Name] = item.Value;
+                }
             }
             /*
             conn.Open();
@@ -176,63 +198,16 @@ namespace KafePlusPlus2019
 
         static readonly ConnectionMultiplexer muxer = ConnectionMultiplexer.Connect(Genel.conString);
         IDatabase bag = muxer.GetDatabase(Genel.dbID);
+
         private void Masa_Load(object sender, EventArgs e)
         {
             //try { 
             hgLabel.Text = "Hoş Geldin, " + AnaMenu.kul_isim + "!";
                 panel1.Location = new Point(0, 0); panel1.Dock = DockStyle.Fill; panel1.Visible = true;
-                /*try
-                {
-                    DirectoryInfo di = new DirectoryInfo(@"İkonlar\Ürünler");
-                    FileInfo[] rgFiles = di.GetFiles();
-                    foreach (FileInfo fi in rgFiles)
-                    {
-                        if (fi.Extension == ".png")
-                        {
-                            ResimListesi1.Images.Add(fi.Name, Image.FromFile(@"İkonlar\\Ürünler\\" + fi.Name));
-                            ResimListesi2.Images.Add(fi.Name, Image.FromFile(@"İkonlar\\Ürünler\\" + fi.Name));
-                        }
-                    }
 
-                    di = new DirectoryInfo(@"İkonlar\Kategoriler");
-                    FileInfo[] rgFiles2 = di.GetFiles();
-                    foreach (FileInfo fi in rgFiles2)
-                    {
-                        if (fi.Extension == ".png")
-                        {
-                            ResimListesi1.Images.Add(fi.Name, Image.FromFile(@"İkonlar\\Kategoriler\\" + fi.Name));
-                            ResimListesi2.Images.Add(fi.Name, Image.FromFile(@"İkonlar\\Kategoriler\\" + fi.Name));
-                        }
-                    }
-                }
-                catch { MessageBox.Show("Ürün resimleri yüklenemedi!", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Error); }
-                */
                 menuDoldur(); sepetDoldur();
 
-                //for (int i = 0; i < bag.ListLength("Kategoriler"); i++)
-                //{
-                //    string[] veri = bag.ListGetByIndex("Kategoriler", i).ToString().Split(';');
-                //    string[] menu = veri[1].Split(',');
-                //    for (int j = 0; j < menu.Length; j++)
-                //    {
-                //        if (menu[j] != "") menuler.Add(menu[j].Split('-')[0]);
-                //    }
-                //}
-                foreach (var item in bag.HashGetAll("Urunler"))
-                {
-                    menuler.Add(item.Name);
-                }
-                /*conn.Open(); cmd = new OleDbCommand("Select * From Kategoriler", conn);
-                dr = cmd.ExecuteReader();
-                while (dr.Read())
-                {
-                    string[] liste = dr["menu"].ToString().Split(',');
-                    for (int item = 0; item < liste.Length; item++)
-                    {
-                        menuler.Add(liste[item]);
-                    }
-                }
-                conn.Close();*/
+
             //} catch { MessageBox.Show("Masa açılırken bir sorun oluştu!" + Genel.Destek + "\n\nHata Kodu: 300", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Warning); this.Close(); }
         }
 
@@ -268,12 +243,13 @@ namespace KafePlusPlus2019
                         //}
                         string kategori = ListMenu.FocusedItem.Text;
                         ListMenu.Items.Clear(); ListMenu.Items.Add("Geri dön"); ListMenu.Items[0].ImageKey = "Geri.png"; ListMenu.Items[0].Font = new Font(ListMenu.Items[0].Font.Name, 11, FontStyle.Underline); KategoriMenusu.Text = "Sayfa 2";
-                        foreach (var item in bag.HashGetAll("Urunler"))
+
+                        foreach (var item in urunlerDB)
                         {
                             string[] veri = item.Value.ToString().Split(';');
                             if (veri[3] == kategori)
                             {
-                                ListMenu.Items.Add(item.Name);
+                                ListMenu.Items.Add(item.Key);
                                 if (ResimListesi1.Images.ContainsKey(veri[1]))
                                     ListMenu.Items[ListMenu.Items.Count - 1].ImageKey = veri[1];
                                 else
@@ -297,9 +273,8 @@ namespace KafePlusPlus2019
                         //        }
                         //    }
                         //}
-                        RedisValue rv = bag.HashGet("Urunler", ListMenu.FocusedItem.Text);
-                        if (rv.HasValue)
-                            resim_id = rv.ToString().Split(';')[1];
+                        if (urunlerDB.ContainsKey(ListMenu.FocusedItem.Text))
+                            resim_id = urunlerDB[ListMenu.FocusedItem.Text].Split(';')[1];
                         if (AdetKutusu.Text != "" && AdetKutusu.Text != "1 Adet")
                         {
                             int adet = int.Parse(AdetKutusu.Text.Replace(" Adet", ""));
@@ -638,20 +613,13 @@ namespace KafePlusPlus2019
                     string aranan = AramaKutusu.Text.Trim().ToLower();
                     if (aranan != "")
                     {
-                        for (int i = 0; i < menuler.Count; i++)
+                        foreach (var item in urunlerDB)
                         {
-                            string kelime = menuler[i].ToString().ToLower(); int sonuc = kelime.IndexOf(aranan);
+                            string kelime = item.Key.ToLower(); int sonuc = kelime.IndexOf(aranan);
                             if (sonuc != -1)
                             {
-                                string resim_id = null;
-                                foreach (var item in bag.HashGetAll("Urunler"))
-                                {
-                                    if (item.Name == menuler[i].ToString())
-                                    {
-                                        resim_id = item.Value.ToString().Split(';')[1];
-                                    }
-                                }
-                                ListMenu.Items.Add(menuler[i].ToString());
+                                string resim_id = urunlerDB[item.Key].Split(';')[1];
+                                ListMenu.Items.Add(item.Key);
                                 if (ResimListesi1.Images.ContainsKey(resim_id))
                                     ListMenu.Items[ListMenu.Items.Count - 1].ImageKey = resim_id;
                                 else
