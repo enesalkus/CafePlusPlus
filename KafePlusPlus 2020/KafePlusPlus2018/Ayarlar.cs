@@ -724,7 +724,7 @@ namespace KafePlusPlus2019
                         }
                         else MessageBox.Show("Lütfen farklı bir isim girin.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
-                    else if (bag.HashGet("Kategoriler", secilenUrun).HasValue)
+                    else if (bag.HashGet("Urunler", secilenUrun).HasValue)
                     {
                         float fiyat = 0;
                         try { fiyat = float.Parse(uFiyat.Text); }

@@ -121,6 +121,7 @@
     <Compile Include="Ayarlar.Designer.cs">
       <DependentUpon>Ayarlar.cs</DependentUpon>
     </Compile>
+    <Compile Include="Fonksiyon.cs" />
     <Compile Include="Genel.cs" />
     <Compile Include="Giris.cs">
       <SubType>Form</SubType>

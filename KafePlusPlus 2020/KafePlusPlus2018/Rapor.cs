@@ -78,6 +78,11 @@ namespace KafePlusPlus2020
                     panel7.Location = new Point(254, 18);
                     panel7.Visible = true;
                     panel1.Visible = false;
+                    for (int i = 0; i < bag.ListLength("Rapor"); i++)
+                    {
+                        raporliste.Add(bag.ListGetByIndex("Rapor", i));
+                    }
+                    this.InvokeOnClick(btn1, EventArgs.Empty);
                 }
             }
         }
@@ -87,6 +92,7 @@ namespace KafePlusPlus2020
         }
 
         ArrayList rpr = new ArrayList();
+        ArrayList raporliste = new ArrayList();
         string[] aylar = { "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"};
         Dictionary<int, float> rapor = new Dictionary<int, float>();
         float toplam = 0;
@@ -118,7 +124,6 @@ namespace KafePlusPlus2020
 
             dateTimePicker1.Value = DateTime.Now;
 
-            this.InvokeOnClick(btn1, EventArgs.Empty);
 
         }
 
@@ -193,21 +198,21 @@ namespace KafePlusPlus2020
             rpr.Clear();
 
             string sTarih = dateTimePicker1.Value.ToString().Split(' ')[0];
-            for (int i = 0; i < bag.ListLength("Rapor"); i++)
+            for (int i = 0; i < raporliste.Count; i++)
             {
-                string[] veri = bag.ListGetByIndex("Rapor", i).ToString().Split(';');
+                string[] veri = raporliste[i].ToString().Split(';');
                 string s1 = "", s2 = "";
-                if (checkBox1.Checked == true)
+                if (checkBox1.Checked)
                 {
                     s1 += sTarih.Split('.')[0] + ".";
                     s2 += veri[6].Split(' ')[0].Split('.')[0] + ".";
                 }
-                if (checkBox2.Checked == true)
+                if (checkBox2.Checked)
                 {
                     s1 += sTarih.Split('.')[1] + ".";
                     s2 += veri[6].Split(' ')[0].Split('.')[1] + ".";
                 }
-                if (checkBox3.Checked == true)
+                if (checkBox3.Checked)
                 {
                     s1 += sTarih.Split('.')[2];
                     s2 += veri[6].Split(' ')[0].Split('.')[2];

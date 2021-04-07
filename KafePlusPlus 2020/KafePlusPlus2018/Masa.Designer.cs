@@ -34,6 +34,7 @@
             this.Adet9 = new System.Windows.Forms.PictureBox();
             this.Adet8 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.hgLabel = new System.Windows.Forms.Label();
             this.UrunAdeti = new System.Windows.Forms.GroupBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.AdetKutusu = new System.Windows.Forms.TextBox();
@@ -77,8 +78,8 @@
             this.HesapTutarı = new System.Windows.Forms.Label();
             this.OdemeSecenekleri = new System.Windows.Forms.GroupBox();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.Toplam = new System.Windows.Forms.Label();
-            this.hgLabel = new System.Windows.Forms.Label();
+            this.richTextBox1 = new System.Windows.Forms.RichTextBox();
+            this.label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.Adet0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Adet9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Adet8)).BeginInit();
@@ -171,6 +172,16 @@
             this.panel1.Size = new System.Drawing.Size(702, 501);
             this.panel1.TabIndex = 18;
             this.panel1.Visible = false;
+            // 
+            // hgLabel
+            // 
+            this.hgLabel.ForeColor = System.Drawing.Color.White;
+            this.hgLabel.Location = new System.Drawing.Point(715, 11);
+            this.hgLabel.Name = "hgLabel";
+            this.hgLabel.Size = new System.Drawing.Size(378, 21);
+            this.hgLabel.TabIndex = 16;
+            this.hgLabel.Text = "Hoş Geldin!";
+            this.hgLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // UrunAdeti
             // 
@@ -754,7 +765,7 @@
             this.OdemeYap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.OdemeYap.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.OdemeYap.ForeColor = System.Drawing.Color.SpringGreen;
-            this.OdemeYap.Location = new System.Drawing.Point(395, 232);
+            this.OdemeYap.Location = new System.Drawing.Point(395, 229);
             this.OdemeYap.Name = "OdemeYap";
             this.OdemeYap.Size = new System.Drawing.Size(151, 45);
             this.OdemeYap.TabIndex = 10;
@@ -798,7 +809,7 @@
             this.Siparisler2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.Siparisler2.Location = new System.Drawing.Point(10, 61);
             this.Siparisler2.Name = "Siparisler2";
-            this.Siparisler2.Size = new System.Drawing.Size(379, 161);
+            this.Siparisler2.Size = new System.Drawing.Size(304, 161);
             this.Siparisler2.TabIndex = 8;
             this.Siparisler2.TabStop = false;
             this.Siparisler2.Text = "Siparişler";
@@ -836,7 +847,7 @@
             this.OdemeSecenekleri.Controls.Add(this.NakitOdeme);
             this.OdemeSecenekleri.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.OdemeSecenekleri.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.OdemeSecenekleri.Location = new System.Drawing.Point(10, 225);
+            this.OdemeSecenekleri.Location = new System.Drawing.Point(10, 222);
             this.OdemeSecenekleri.Name = "OdemeSecenekleri";
             this.OdemeSecenekleri.Size = new System.Drawing.Size(379, 54);
             this.OdemeSecenekleri.TabIndex = 9;
@@ -848,8 +859,9 @@
             this.panel2.AutoScroll = true;
             this.panel2.BackColor = System.Drawing.Color.Transparent;
             this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel2.Controls.Add(this.richTextBox1);
+            this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.OdemeYap);
-            this.panel2.Controls.Add(this.Toplam);
             this.panel2.Controls.Add(this.HesapTutarı);
             this.panel2.Controls.Add(this.Siparisler2);
             this.panel2.Controls.Add(this.OdemeSecenekleri);
@@ -859,28 +871,29 @@
             this.panel2.TabIndex = 19;
             this.panel2.Visible = false;
             // 
-            // Toplam
+            // richTextBox1
             // 
-            this.Toplam.BackColor = System.Drawing.Color.Transparent;
-            this.Toplam.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Toplam.Font = new System.Drawing.Font("Century Gothic", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.Toplam.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.Toplam.Location = new System.Drawing.Point(395, 67);
-            this.Toplam.Name = "Toplam";
-            this.Toplam.Size = new System.Drawing.Size(148, 155);
-            this.Toplam.TabIndex = 7;
-            this.Toplam.Text = "0TL";
-            this.Toplam.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.richTextBox1.BackColor = System.Drawing.Color.White;
+            this.richTextBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.richTextBox1.ForeColor = System.Drawing.Color.Teal;
+            this.richTextBox1.Location = new System.Drawing.Point(320, 93);
+            this.richTextBox1.MaxLength = 1000;
+            this.richTextBox1.Name = "richTextBox1";
+            this.richTextBox1.Size = new System.Drawing.Size(226, 128);
+            this.richTextBox1.TabIndex = 16;
+            this.richTextBox1.Text = "";
             // 
-            // hgLabel
+            // label2
             // 
-            this.hgLabel.ForeColor = System.Drawing.Color.White;
-            this.hgLabel.Location = new System.Drawing.Point(715, 11);
-            this.hgLabel.Name = "hgLabel";
-            this.hgLabel.Size = new System.Drawing.Size(378, 21);
-            this.hgLabel.TabIndex = 16;
-            this.hgLabel.Text = "Hoş Geldin!";
-            this.hgLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.label2.Location = new System.Drawing.Point(320, 73);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(169, 17);
+            this.label2.TabIndex = 15;
+            this.label2.Text = "Ödeme notu ekle (1000):";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // Masa
             // 
@@ -979,8 +992,9 @@
         private System.Windows.Forms.RichTextBox adisyonNot;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.CheckBox adisyonBilgi;
-        private System.Windows.Forms.Label Toplam;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label hgLabel;
+        private System.Windows.Forms.RichTextBox richTextBox1;
+        private System.Windows.Forms.Label label2;
     }
 }

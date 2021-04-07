@@ -24,7 +24,6 @@ namespace KafePlusPlus2020
 
         OleDbConnection conn = new OleDbConnection(Genel.Baglanti);
         OleDbCommand cmd = new OleDbCommand();
-        OleDbDataReader dr;
         ArrayList f = new ArrayList();
         void sepetDoldur()
         {

@@ -1235,10 +1235,11 @@
             this.MasaAyarlari.Controls.Add(this.panel2);
             this.MasaAyarlari.Controls.Add(this.label13);
             this.MasaAyarlari.Controls.Add(this.label14);
+            this.MasaAyarlari.Dock = System.Windows.Forms.DockStyle.Fill;
             this.MasaAyarlari.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
-            this.MasaAyarlari.Location = new System.Drawing.Point(548, 320);
+            this.MasaAyarlari.Location = new System.Drawing.Point(204, 0);
             this.MasaAyarlari.Name = "MasaAyarlari";
-            this.MasaAyarlari.Size = new System.Drawing.Size(155, 144);
+            this.MasaAyarlari.Size = new System.Drawing.Size(625, 513);
             this.MasaAyarlari.TabIndex = 5;
             // 
             // panel5
@@ -1246,7 +1247,7 @@
             this.panel5.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel5.Location = new System.Drawing.Point(0, 637);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(593, 51);
+            this.panel5.Size = new System.Drawing.Size(608, 51);
             this.panel5.TabIndex = 30;
             // 
             // groupBox1

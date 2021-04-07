@@ -1,4 +1,5 @@
-﻿using StackExchange.Redis;
+﻿using KafePlusPlus2020;
+using StackExchange.Redis;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -69,7 +70,7 @@ namespace KafePlusPlus2019
         }
 
         OleDbConnection conn = new OleDbConnection(Genel.Baglanti);
-        OleDbCommand cmd = new OleDbCommand(); OleDbDataReader dr;
+        OleDbCommand cmd = new OleDbCommand();
         ArrayList menuler = new ArrayList();
         Dictionary<string, string> kategorilerDB = new Dictionary<string, string>();
         Dictionary<string, string> urunlerDB = new Dictionary<string, string>();
@@ -153,26 +154,12 @@ namespace KafePlusPlus2019
 
                     for (int i = 0; i < liste.Length; i++)
                     {
-                        ArrayList urunler = new ArrayList();
-                        foreach (var item in bag.HashGetAll("Urunler"))
-                        {
-                            urunler.Add(item.Name);
-                        }
                         string[] isim = liste[i].Split('=');
                         string resim_id = null;
-                        if (liste[i].Contains("="))
-                        {
-                            RedisValue rv = bag.HashGet("Urunler", isim[1]);
-                            if (rv.HasValue)
-                                resim_id = rv.ToString().Split(';')[1];
-                        }
-                        else
-                        {
-                            RedisValue rv = bag.HashGet("Urunler", isim[0]);
-                            if (rv.HasValue)
-                                resim_id = rv.ToString().Split(';')[1];
-                        }
-
+                        if (liste[i].Contains("=") && urunlerDB.ContainsKey(isim[1]))
+                            resim_id = urunlerDB[isim[1]].Split(';')[1];
+                        else if (urunlerDB.ContainsKey(isim[0]))
+                            resim_id = urunlerDB[isim[0]].Split(';')[1];
                         ListSepet.Items.Add(liste[i]);
                         if (ResimListesi2.Images.ContainsKey(resim_id))
                             ListSepet.Items[ListSepet.Items.Count - 1].ImageKey = resim_id;
@@ -183,10 +170,7 @@ namespace KafePlusPlus2019
                     }
                 }
             }
-            else
-            {
-                ListSepet.Clear();
-            }
+            else ListSepet.Clear();
 
         }
         protected static string GetBase64StringForImage(string imgPath)
@@ -715,71 +699,24 @@ namespace KafePlusPlus2019
                     if (Genel.MasaNo.Contains("Ortak Masa"))
                         HesapTutarı.Text = "Ortak Masa - Hesap Tutarı: " + toplam + "TL";
                     else HesapTutarı.Text = Genel.MasaNo + " - Hesap Tutarı: " + toplam + "TL";
-                    Toplam.Text = toplam + "TL";
                 }
             //} catch { MessageBox.Show("Hesap ödeme butonunda bir sorun oluştu!" + Genel.Destek + "\n\nHata Kodu: 310", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Warning); this.Close(); }
         }
 
-        string urunler, acilis;
-        // Buraya bak
         private void OdemeYap_Click(object sender, EventArgs e)
         {
             //try {
+
             string[] veri = bag.HashGet("Masalar", Genel.MasaNo).ToString().Split(';');
-            urunler = veri[3]; acilis = veri[0];
-            /*conn.Open();
-                cmd = new OleDbCommand("Select * From Masalar where MasaNo='" + Genel.MasaNo + "'", conn);
-                dr = cmd.ExecuteReader();
-            if (dr.Read()) { urunler = dr["Icerik"].ToString(); acilis = dr["AcilisZamani"].ToString(); }
-                conn.Close();*/
-
-            DateTime simdi = DateTime.Now;
-            DateTime acls = Convert.ToDateTime(acilis);
+            DateTime simdi = DateTime.Now;  DateTime acls = Convert.ToDateTime(veri[0]);
             string zaman = (simdi - acls).Hours + ":" + (simdi - acls).Minutes + ":" + (simdi - acls).Seconds;
+            string kayit = Genel.MasaNo + ";" + veri[3] + ";" + Genel.AdSoyad + ";" + AnaMenu.kul_id + ";" + toplam + ";" + zaman + ";" + DateTime.Now + ";" + (KartIleOdeme.Checked ? "1" : "0") + ";";
+            bag.ListLeftPush("Rapor", kayit);
+            if (Genel.MasaNo.Contains("Ortak Masa")) Fonksiyon.omAyir(Genel.MasaNo);
+            else bag.HashSet("Masalar", Genel.MasaNo, ";;;");
+            MessageBox.Show("Hesap ödendi ve masa kapatıldı!", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Information); this.Close();
+            //Adisyona fiş gönderilicek..
 
-            string odeme = "0";
-            if (KartIleOdeme.Checked == true) odeme = "1";
-            string kayit = Genel.MasaNo + ";" + urunler + ";" + Genel.AdSoyad + ";" + AnaMenu.kul_id + ";" + toplam + ";" + zaman + ";" + DateTime.Now + ";" + odeme + ";";
-            
-            bag.ListInsertAfter("Rapor", bag.ListGetByIndex("Rapor", bag.ListLength("Rapor")-1), kayit);
-            
-            /*conn.Open();
-                cmd = new OleDbCommand("Insert Into Rapor(MasaNo,Icerik,Kapatan,KapatanID,Kazanc,Oturum,Tarih) values(" +
-                    "'"+Genel.MasaNo+"','"+ urunler + "', '" + Genel.AdSoyad + "', '" + AnaMenu.kul_id + "', '"+ toplam +"', '" + zaman + "', '" + DateTime.Now + "')", conn);
-                cmd.ExecuteNonQuery();
-                conn.Close();*/
-
-                if (Genel.MasaNo.Contains("Ortak Masa"))
-                {
-                    conn.Open();
-                    cmd = new OleDbCommand("Delete From Masalar where MasaNo='" + Genel.MasaNo + "'", conn);
-                    cmd.ExecuteNonQuery();
-                    conn.Close();
-
-                    string masa = Genel.MasaNo.Replace("Ortak Masa (", "");
-                    masa = masa.Replace(")", "");
-                    string[] masalar = masa.Split(',');
-                    for (int i = 0; i < masalar.Length; i++)
-                    {
-                        masalar[i] = "Masa " + masalar[i];
-                    }
-
-                    conn.Open();
-                    for (int i = 0; i <= masalar.Length - 1; i++)
-                    {
-                        cmd = new OleDbCommand("Insert Into Masalar(MasaNo,Icerik,AcilisZamani,SonSiparis) values('" + masalar[i] + "', NULL, NULL, NULL)", conn);
-                        cmd.ExecuteNonQuery();
-                    }
-                    conn.Close();
-                }
-                else
-                {
-                    bag.HashSet("Masalar", Genel.MasaNo, ";;;");
-                    /*conn.Open(); cmd = new OleDbCommand("Update Masalar set Icerik=NULL, AcilisZamani=NULL, SonSiparis=NULL where MasaNo='" + Genel.MasaNo + "'", conn);
-                    cmd.ExecuteNonQuery(); conn.Close();*/
-                }
-                MessageBox.Show("Hesap ödendi ve masa kapatıldı!", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Information); this.Close();
-                //Adisyona fiş gönderilicek..
             //} catch { MessageBox.Show("Ödeme yapılırken bir sorun oluştu!" + Genel.Destek + "\n\nHata Kodu: 311", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Warning); this.Close(); }
         }
         
