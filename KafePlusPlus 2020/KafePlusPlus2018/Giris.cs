@@ -150,7 +150,7 @@ namespace KafePlusPlus2019
             bag.HashSet("Kategoriler", "Starbucks", "6;0");
             bag.HashSet("Kategoriler", "Tatlılar", "7;0");
             bag.KeyDelete("Urunler");
-            bag.HashSet("Urunler", "Su", "3;1.5;0;İçecekler");
+            bag.HashSet("Urunler", "Su", "3;1,5;0;İçecekler");
             bag.HashSet("Urunler", "Şişede Su", "3;2;0;İçecekler");
             bag.HashSet("Urunler", "Kahve", "5;6;0;Sıcak İçecekler");
             bag.HashSet("Urunler", "Patates Kızartması", "2;3;0;Aperatifler");
@@ -165,6 +165,7 @@ namespace KafePlusPlus2019
             bag.KeyDelete("Masalar");
             for (int i = 1; i <= 25; i++)
             { bag.HashSet("Masalar", "Masa " + i, ";;;"); }
+            bag.KeyDelete("Rapor");
             bag.ListLeftPush("Rapor", "Masa 14;Enes Alkuş|Akdeniz Salatası,Kahve;Enes Alkuş;1111;15;0:0:37;18.02.2021 13:10:37;0;");
             bag.ListLeftPush("Rapor", "Masa 12;Enes Alkuş|Akdeniz Salatası,2x=Sezar Salatası,Kahve&Tom Walker|2x=Akdeniz Salatası,Kahve;Tom Walker;3333;60;0:2:11;18.02.2021 13:15:11;0;");
             bag.KeyDelete("Resimler");

@@ -21,12 +21,12 @@ namespace KafePlusPlus2020
         public Rapor()
         {
             InitializeComponent();
-            secim = label1;
+            //secim = label1;
 
-            panel1.Size = new Size(873, 614);
-            panel1.Location = new Point(254, 18);
-            panel1.Visible = true;
-            panel7.Visible = false;
+            //panel1.Size = new Size(873, 614);
+            //panel1.Location = new Point(254, 18);
+            //panel1.Visible = true;
+            //panel7.Visible = false;
         }
 
 
@@ -94,40 +94,88 @@ namespace KafePlusPlus2020
         ArrayList rpr = new ArrayList();
         ArrayList raporliste = new ArrayList();
         string[] aylar = { "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"};
-        Dictionary<int, float> rapor = new Dictionary<int, float>();
+        Dictionary<DateTime, float> rapor = new Dictionary<DateTime, float>();
         float toplam = 0;
-        private void Rapor_Load(object sender, EventArgs e)
+
+        Series chartOlustur(string yil)
         {
-            chart1.Series["2020"].IsValueShownAsLabel = true;
-            chart1.Series["2020"].IsVisibleInLegend = false;
-            chart1.ChartAreas["ChartArea1"].AxisY.LineColor = System.Drawing.ColorTranslator.FromHtml("#e81123");
-            chart1.ChartAreas["ChartArea1"].AxisX.LineColor = System.Drawing.ColorTranslator.FromHtml("#e81123");
-            conn.Open();
-            cmd = new OleDbCommand("Select * From Rapor ORDER BY Tarih ASC", conn);
-            dr = cmd.ExecuteReader();
-            while (dr.Read())
+            var series1 = new Series
             {
-                DateTime dt = Convert.ToDateTime(dr["Tarih"].ToString());
-                if (rapor.Keys.Contains(dt.Month))
-                {
-                    rapor[dt.Month] = float.Parse(dr["Kazanc"].ToString()) + rapor[dt.Month];
-                }
-                else rapor.Add(dt.Month, float.Parse(dr["Kazanc"].ToString()));
-            }
-            conn.Close();
-            foreach (var item in rapor)
-            {
-                chart1.Series["2020"].Points.AddXY(aylar[item.Key-1], item.Value);
-            }
-
-
-
-            dateTimePicker1.Value = DateTime.Now;
-
-
+                Name = yil,
+                ChartArea = "ChartArea1",
+                Font = new Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(162))),
+                LabelForeColor = Color.DarkGray,
+                IsVisibleInLegend = false,
+                IsXValueIndexed = false,
+                IsValueShownAsLabel = true,
+                Legend = "Legend1",
+                ChartType = SeriesChartType.Spline,
+                Color = Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))))
+            };
+            return series1;
         }
 
+        float length = 0;
+        int k = 0;
+        static float user1 = 200;
+        static float user2 = 200;
+        static float user3 = 3200;
+        static float user4 = 3200;
+        float top = user1 + user2 + user3 + user4;
 
+        float barwidth = 0, yuzde = 0;
+        float barwidth2 = 0, yuzde2 = 0;
+        float barwidth3 = 0, yuzde3 = 0;
+        float barwidth4 = 0, yuzde4 = 0;
+        private void Rapor_Load(object sender, EventArgs e)
+        {
+
+            length = panel3.Width;
+            barwidth = (length / top * user1);
+            yuzde = ((float)barwidth / (float)length * 100);
+
+            barwidth2 = (length / top * user2);
+            yuzde2 = ((float)barwidth2 / (float)length * 100);
+
+            barwidth3 = (length / top * user3);
+            yuzde3 = ((float)barwidth3 / (float)length * 100);
+
+            barwidth4 = (length / top * user4);
+            yuzde4 = ((float)barwidth4 / (float)length * 100);
+
+            timer1.Enabled = true;
+
+            chart2.Series.Clear();
+            this.chart2.Series.Add(chartOlustur("grafik"));
+            for (int i = 0; i < bag.ListLength("Rapor"); i++)
+            {
+                string[] veri = bag.ListGetByIndex("Rapor", i).ToString().Split(';');
+                DateTime dt = Convert.ToDateTime(veri[6]).Date;
+                if (rapor.ContainsKey(dt))
+                    rapor[dt] = float.Parse(veri[4]) + rapor[dt];
+                else rapor.Add(dt, float.Parse(veri[4]));
+            }
+            dateTimePicker1.Value = DateTime.Now;
+            dateTimePicker2.Value = DateTime.Now;
+        }
+
+        private void timer1_Tick_1(object sender, EventArgs e)
+        {
+            k++;
+            label11.Text = (int)yuzde + "%";
+            label13.Text = (int)yuzde2 + "%";
+            label16.Text = (int)yuzde3 + "%";
+            label18.Text = (int)yuzde4 + "%";
+            if (k < barwidth)
+                panel4.Size = new Size(k, panel4.Height);
+            if (k < barwidth2)
+                panel6.Size = new Size(k, panel6.Height);
+            if (k < barwidth3)
+                panel11.Size = new Size(k, panel11.Height);
+            if (k < barwidth4)
+                panel14.Size = new Size(k, panel14.Height);
+            else if(k > barwidth4 && k > barwidth3 && k > barwidth2 && k > barwidth) timer1.Enabled = false;
+        }
 
         private void Rapor_FormClosed(object sender, FormClosedEventArgs e)
         {
@@ -166,6 +214,55 @@ namespace KafePlusPlus2020
         {
             this.InvokeOnClick(btn1, EventArgs.Empty);
         }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            chart2.Series["grafik"].Points.Clear();
+
+
+
+            foreach (var item in rapor)
+            {
+                string s1 = "", s2 = "";
+                if (checkBox6.Checked)
+                {
+                    s1 += dateTimePicker2.Value.Day.ToString();
+                    s2 += item.Key.Day;
+                }
+                if (checkBox7.Checked)
+                {
+                    s1 += "." + dateTimePicker2.Value.Month.ToString();
+                    s2 += "." + item.Key.Month;
+                }
+                if (checkBox8.Checked)
+                {
+                    s1 += "." + dateTimePicker2.Value.Year.ToString();
+                    s2 += "." + item.Key.Year;
+                }
+                if (s1 == s2)
+                {
+                    chart2.Series["grafik"].Points.AddXY(item.Key.Day + " " + aylar[Convert.ToByte(item.Key.Month) - 1] + " " + item.Key.Year, item.Value);
+                }
+            }
+        }
+
+        private void checkBox6_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!checkBox6.Checked && !checkBox7.Checked && !checkBox8.Checked)
+                checkBox8.Checked = true;
+            this.InvokeOnClick(button1, EventArgs.Empty);
+        }
+
+        private void dateTimePicker2_ValueChanged(object sender, EventArgs e)
+        {
+            this.InvokeOnClick(button1, EventArgs.Empty);
+        }
+
+        private void pictureBox1_SizeChanged(object sender, EventArgs e)
+        {
+        }
+
+
 
         void prw_Click(object sender, EventArgs e)
         {
