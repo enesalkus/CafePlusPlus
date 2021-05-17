@@ -20,7 +20,7 @@ namespace KafePlusPlus2019
         public static string Baglanti = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source=|DataDirectory|\\Veri.mdb";
         public static string Ayarlar = "ayarlar.xml";
         //185.255.93.52 127.0.0.1
-        public static string conString = "185.255.93.52:6379,password=";
+        public static string conString = "127.0.0.1:6379,password=";
         public static byte dbID = 1;
     }
 }

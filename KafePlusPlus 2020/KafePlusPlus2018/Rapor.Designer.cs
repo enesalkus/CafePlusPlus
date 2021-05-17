@@ -74,23 +74,12 @@ namespace KafePlusPlus2020
             this.label7 = new System.Windows.Forms.Label();
             this.dateTimePicker2 = new System.Windows.Forms.DateTimePicker();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.panel13 = new System.Windows.Forms.Panel();
-            this.panel14 = new System.Windows.Forms.Panel();
-            this.panel10 = new System.Windows.Forms.Panel();
-            this.panel11 = new System.Windows.Forms.Panel();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.panel6 = new System.Windows.Forms.Panel();
+            this.panel17 = new System.Windows.Forms.Panel();
+            this.label10 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.label18 = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
-            this.label17 = new System.Windows.Forms.Label();
-            this.label15 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.panel15 = new System.Windows.Forms.Panel();
@@ -100,18 +89,20 @@ namespace KafePlusPlus2020
             this.label21 = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
+            this.panel16 = new System.Windows.Forms.Panel();
+            this.button2 = new System.Windows.Forms.Button();
+            this.timer2 = new System.Windows.Forms.Timer(this.components);
             this.panel7.SuspendLayout();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
             this.panel1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.panel2.SuspendLayout();
-            this.panel13.SuspendLayout();
-            this.panel10.SuspendLayout();
-            this.panel5.SuspendLayout();
+            this.panel17.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel15.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart2)).BeginInit();
+            this.panel16.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -178,7 +169,6 @@ namespace KafePlusPlus2020
             // panel7
             // 
             this.panel7.AutoScroll = true;
-            this.panel7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel7.Controls.Add(this.panel9);
             this.panel7.Controls.Add(this.panel8);
             this.panel7.Controls.Add(this.groupBox1);
@@ -191,9 +181,9 @@ namespace KafePlusPlus2020
             this.panel7.Controls.Add(this.label24);
             this.panel7.Controls.Add(this.label6);
             this.panel7.Controls.Add(this.label23);
-            this.panel7.Location = new System.Drawing.Point(884, 12);
+            this.panel7.Location = new System.Drawing.Point(736, 574);
             this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(95, 39);
+            this.panel7.Size = new System.Drawing.Size(233, 42);
             this.panel7.TabIndex = 7;
             // 
             // panel9
@@ -201,19 +191,22 @@ namespace KafePlusPlus2020
             this.panel9.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel9.Location = new System.Drawing.Point(0, 543);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(836, 50);
+            this.panel9.Size = new System.Drawing.Size(216, 50);
             this.panel9.TabIndex = 11;
             // 
             // panel8
             // 
+            this.panel8.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.panel8.AutoSize = true;
-            this.panel8.Location = new System.Drawing.Point(35, 208);
+            this.panel8.ForeColor = System.Drawing.Color.Black;
+            this.panel8.Location = new System.Drawing.Point(-289, 208);
             this.panel8.Name = "panel8";
             this.panel8.Size = new System.Drawing.Size(801, 335);
             this.panel8.TabIndex = 10;
             // 
             // groupBox1
             // 
+            this.groupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.groupBox1.Controls.Add(this.checkBox1);
             this.groupBox1.Controls.Add(this.checkBox5);
             this.groupBox1.Controls.Add(this.checkBox4);
@@ -223,8 +216,8 @@ namespace KafePlusPlus2020
             this.groupBox1.Controls.Add(this.label32);
             this.groupBox1.Controls.Add(this.dateTimePicker1);
             this.groupBox1.Font = new System.Drawing.Font("Century Gothic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.groupBox1.ForeColor = System.Drawing.Color.White;
-            this.groupBox1.Location = new System.Drawing.Point(39, 37);
+            this.groupBox1.ForeColor = System.Drawing.Color.Black;
+            this.groupBox1.Location = new System.Drawing.Point(-285, 37);
             this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
@@ -325,7 +318,7 @@ namespace KafePlusPlus2020
             // 
             this.label32.Cursor = System.Windows.Forms.Cursors.Default;
             this.label32.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label32.ForeColor = System.Drawing.Color.White;
+            this.label32.ForeColor = System.Drawing.Color.Black;
             this.label32.Location = new System.Drawing.Point(51, 21);
             this.label32.Name = "label32";
             this.label32.Size = new System.Drawing.Size(94, 32);
@@ -347,18 +340,20 @@ namespace KafePlusPlus2020
             // 
             // panel12
             // 
+            this.panel12.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.panel12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
-            this.panel12.Location = new System.Drawing.Point(35, 206);
+            this.panel12.Location = new System.Drawing.Point(-289, 206);
             this.panel12.Name = "panel12";
             this.panel12.Size = new System.Drawing.Size(801, 1);
             this.panel12.TabIndex = 1;
             // 
             // label26
             // 
+            this.label26.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label26.Cursor = System.Windows.Forms.Cursors.Default;
             this.label26.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label26.ForeColor = System.Drawing.Color.Gainsboro;
-            this.label26.Location = new System.Drawing.Point(726, 171);
+            this.label26.ForeColor = System.Drawing.Color.Black;
+            this.label26.Location = new System.Drawing.Point(402, 171);
             this.label26.Name = "label26";
             this.label26.Size = new System.Drawing.Size(110, 32);
             this.label26.TabIndex = 5;
@@ -367,10 +362,11 @@ namespace KafePlusPlus2020
             // 
             // label25
             // 
+            this.label25.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label25.Cursor = System.Windows.Forms.Cursors.Default;
             this.label25.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label25.ForeColor = System.Drawing.Color.Gainsboro;
-            this.label25.Location = new System.Drawing.Point(548, 171);
+            this.label25.ForeColor = System.Drawing.Color.Black;
+            this.label25.Location = new System.Drawing.Point(224, 171);
             this.label25.Name = "label25";
             this.label25.Size = new System.Drawing.Size(172, 32);
             this.label25.TabIndex = 5;
@@ -379,10 +375,11 @@ namespace KafePlusPlus2020
             // 
             // topKazanc
             // 
+            this.topKazanc.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.topKazanc.Cursor = System.Windows.Forms.Cursors.Default;
             this.topKazanc.Font = new System.Drawing.Font("Century Gothic", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.topKazanc.ForeColor = System.Drawing.Color.White;
-            this.topKazanc.Location = new System.Drawing.Point(482, 37);
+            this.topKazanc.ForeColor = System.Drawing.Color.Black;
+            this.topKazanc.Location = new System.Drawing.Point(158, 37);
             this.topKazanc.Name = "topKazanc";
             this.topKazanc.Size = new System.Drawing.Size(320, 99);
             this.topKazanc.TabIndex = 5;
@@ -391,10 +388,11 @@ namespace KafePlusPlus2020
             // 
             // label27
             // 
+            this.label27.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label27.Cursor = System.Windows.Forms.Cursors.Default;
             this.label27.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label27.ForeColor = System.Drawing.Color.Gainsboro;
-            this.label27.Location = new System.Drawing.Point(447, 171);
+            this.label27.ForeColor = System.Drawing.Color.Black;
+            this.label27.Location = new System.Drawing.Point(123, 171);
             this.label27.Name = "label27";
             this.label27.Size = new System.Drawing.Size(95, 32);
             this.label27.TabIndex = 5;
@@ -403,10 +401,11 @@ namespace KafePlusPlus2020
             // 
             // label29
             // 
+            this.label29.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label29.Cursor = System.Windows.Forms.Cursors.Default;
             this.label29.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label29.ForeColor = System.Drawing.Color.Gainsboro;
-            this.label29.Location = new System.Drawing.Point(301, 171);
+            this.label29.ForeColor = System.Drawing.Color.Black;
+            this.label29.Location = new System.Drawing.Point(-23, 171);
             this.label29.Name = "label29";
             this.label29.Size = new System.Drawing.Size(140, 32);
             this.label29.TabIndex = 5;
@@ -415,10 +414,11 @@ namespace KafePlusPlus2020
             // 
             // label24
             // 
+            this.label24.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label24.Cursor = System.Windows.Forms.Cursors.Default;
             this.label24.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label24.ForeColor = System.Drawing.Color.Gainsboro;
-            this.label24.Location = new System.Drawing.Point(195, 171);
+            this.label24.ForeColor = System.Drawing.Color.Black;
+            this.label24.Location = new System.Drawing.Point(-129, 171);
             this.label24.Name = "label24";
             this.label24.Size = new System.Drawing.Size(92, 32);
             this.label24.TabIndex = 5;
@@ -427,10 +427,11 @@ namespace KafePlusPlus2020
             // 
             // label6
             // 
+            this.label6.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label6.Cursor = System.Windows.Forms.Cursors.Default;
             this.label6.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label6.ForeColor = System.Drawing.Color.Gainsboro;
-            this.label6.Location = new System.Drawing.Point(35, 171);
+            this.label6.ForeColor = System.Drawing.Color.Black;
+            this.label6.Location = new System.Drawing.Point(-289, 171);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(62, 32);
             this.label6.TabIndex = 5;
@@ -439,10 +440,11 @@ namespace KafePlusPlus2020
             // 
             // label23
             // 
+            this.label23.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.label23.Cursor = System.Windows.Forms.Cursors.Default;
             this.label23.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label23.ForeColor = System.Drawing.Color.Gainsboro;
-            this.label23.Location = new System.Drawing.Point(103, 171);
+            this.label23.ForeColor = System.Drawing.Color.Black;
+            this.label23.Location = new System.Drawing.Point(-221, 171);
             this.label23.Name = "label23";
             this.label23.Size = new System.Drawing.Size(86, 32);
             this.label23.TabIndex = 5;
@@ -504,12 +506,11 @@ namespace KafePlusPlus2020
             // 
             this.panel1.AutoScroll = true;
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Controls.Add(this.groupBox2);
             this.panel1.Controls.Add(this.chart1);
             this.panel1.Controls.Add(this.label5);
-            this.panel1.Location = new System.Drawing.Point(630, 6);
+            this.panel1.Location = new System.Drawing.Point(506, 574);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(445, 60);
+            this.panel1.Size = new System.Drawing.Size(163, 56);
             this.panel1.TabIndex = 6;
             // 
             // groupBox2
@@ -521,8 +522,8 @@ namespace KafePlusPlus2020
             this.groupBox2.Controls.Add(this.label7);
             this.groupBox2.Controls.Add(this.dateTimePicker2);
             this.groupBox2.Font = new System.Drawing.Font("Century Gothic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.groupBox2.ForeColor = System.Drawing.Color.White;
-            this.groupBox2.Location = new System.Drawing.Point(31, 23);
+            this.groupBox2.ForeColor = System.Drawing.Color.Black;
+            this.groupBox2.Location = new System.Drawing.Point(659, 11);
             this.groupBox2.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Padding = new System.Windows.Forms.Padding(2);
@@ -593,7 +594,7 @@ namespace KafePlusPlus2020
             // 
             this.label7.Cursor = System.Windows.Forms.Cursors.Default;
             this.label7.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label7.ForeColor = System.Drawing.Color.White;
+            this.label7.ForeColor = System.Drawing.Color.Black;
             this.label7.Location = new System.Drawing.Point(51, 21);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(94, 32);
@@ -618,82 +619,44 @@ namespace KafePlusPlus2020
             // 
             this.panel2.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("panel2.BackgroundImage")));
             this.panel2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.panel2.Controls.Add(this.panel13);
-            this.panel2.Controls.Add(this.panel10);
-            this.panel2.Controls.Add(this.panel5);
-            this.panel2.Controls.Add(this.panel3);
-            this.panel2.Controls.Add(this.label18);
-            this.panel2.Controls.Add(this.label16);
-            this.panel2.Controls.Add(this.label13);
-            this.panel2.Controls.Add(this.label11);
+            this.panel2.Controls.Add(this.panel17);
             this.panel2.Controls.Add(this.label9);
-            this.panel2.Controls.Add(this.label17);
-            this.panel2.Controls.Add(this.label15);
-            this.panel2.Controls.Add(this.label12);
-            this.panel2.Controls.Add(this.label10);
             this.panel2.Controls.Add(this.label8);
-            this.panel2.Location = new System.Drawing.Point(613, 72);
+            this.panel2.Location = new System.Drawing.Point(614, 18);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(460, 460);
             this.panel2.TabIndex = 8;
             // 
-            // panel13
+            // panel17
             // 
-            this.panel13.Controls.Add(this.panel14);
-            this.panel13.Location = new System.Drawing.Point(42, 367);
-            this.panel13.Name = "panel13";
-            this.panel13.Size = new System.Drawing.Size(340, 10);
-            this.panel13.TabIndex = 3;
+            this.panel17.AutoScroll = true;
+            this.panel17.BackColor = System.Drawing.Color.Transparent;
+            this.panel17.Controls.Add(this.label10);
+            this.panel17.Controls.Add(this.panel3);
+            this.panel17.Controls.Add(this.label11);
+            this.panel17.Location = new System.Drawing.Point(37, 146);
+            this.panel17.Name = "panel17";
+            this.panel17.Size = new System.Drawing.Size(398, 275);
+            this.panel17.TabIndex = 4;
             // 
-            // panel14
+            // label10
             // 
-            this.panel14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(20)))), ((int)(((byte)(59)))));
-            this.panel14.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel14.Location = new System.Drawing.Point(0, 0);
-            this.panel14.Name = "panel14";
-            this.panel14.Size = new System.Drawing.Size(170, 10);
-            this.panel14.TabIndex = 0;
-            // 
-            // panel10
-            // 
-            this.panel10.Controls.Add(this.panel11);
-            this.panel10.Location = new System.Drawing.Point(42, 305);
-            this.panel10.Name = "panel10";
-            this.panel10.Size = new System.Drawing.Size(340, 10);
-            this.panel10.TabIndex = 3;
-            // 
-            // panel11
-            // 
-            this.panel11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(20)))), ((int)(((byte)(59)))));
-            this.panel11.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel11.Location = new System.Drawing.Point(0, 0);
-            this.panel11.Name = "panel11";
-            this.panel11.Size = new System.Drawing.Size(170, 10);
-            this.panel11.TabIndex = 0;
-            // 
-            // panel5
-            // 
-            this.panel5.Controls.Add(this.panel6);
-            this.panel5.Location = new System.Drawing.Point(42, 243);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(340, 10);
-            this.panel5.TabIndex = 3;
-            // 
-            // panel6
-            // 
-            this.panel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(20)))), ((int)(((byte)(59)))));
-            this.panel6.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel6.Location = new System.Drawing.Point(0, 0);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(170, 10);
-            this.panel6.TabIndex = 0;
+            this.label10.AutoSize = true;
+            this.label10.BackColor = System.Drawing.Color.Transparent;
+            this.label10.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(19)))), ((int)(((byte)(19)))));
+            this.label10.Location = new System.Drawing.Point(3, 2);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(53, 20);
+            this.label10.TabIndex = 0;
+            this.label10.Text = "User 1";
             // 
             // panel3
             // 
             this.panel3.Controls.Add(this.panel4);
-            this.panel3.Location = new System.Drawing.Point(42, 186);
+            this.panel3.Location = new System.Drawing.Point(8, 27);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(340, 10);
+            this.panel3.Size = new System.Drawing.Size(310, 10);
             this.panel3.TabIndex = 3;
             // 
             // panel4
@@ -702,57 +665,17 @@ namespace KafePlusPlus2020
             this.panel4.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel4.Location = new System.Drawing.Point(0, 0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(170, 10);
+            this.panel4.Size = new System.Drawing.Size(155, 10);
             this.panel4.TabIndex = 0;
-            // 
-            // label18
-            // 
-            this.label18.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label18.BackColor = System.Drawing.Color.Transparent;
-            this.label18.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label18.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.label18.Location = new System.Drawing.Point(388, 363);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(44, 14);
-            this.label18.TabIndex = 0;
-            this.label18.Text = "50%";
-            this.label18.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label16
-            // 
-            this.label16.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label16.BackColor = System.Drawing.Color.Transparent;
-            this.label16.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label16.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.label16.Location = new System.Drawing.Point(388, 301);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(44, 14);
-            this.label16.TabIndex = 0;
-            this.label16.Text = "50%";
-            this.label16.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label13
-            // 
-            this.label13.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label13.BackColor = System.Drawing.Color.Transparent;
-            this.label13.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.label13.Location = new System.Drawing.Point(388, 239);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(44, 14);
-            this.label13.TabIndex = 0;
-            this.label13.Text = "50%";
-            this.label13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label11
             // 
-            this.label11.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label11.BackColor = System.Drawing.Color.Transparent;
             this.label11.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.label11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.label11.Location = new System.Drawing.Point(388, 182);
+            this.label11.Location = new System.Drawing.Point(323, 23);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(44, 14);
+            this.label11.Size = new System.Drawing.Size(53, 14);
             this.label11.TabIndex = 0;
             this.label11.Text = "50%";
             this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -768,54 +691,6 @@ namespace KafePlusPlus2020
             this.label9.TabIndex = 0;
             this.label9.Text = "Personellerinizin sipariş alma sıklıklarını bu listede görebilirsiniz.";
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // label17
-            // 
-            this.label17.AutoSize = true;
-            this.label17.BackColor = System.Drawing.Color.Transparent;
-            this.label17.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label17.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(19)))), ((int)(((byte)(19)))));
-            this.label17.Location = new System.Drawing.Point(37, 342);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(53, 20);
-            this.label17.TabIndex = 0;
-            this.label17.Text = "User 4";
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.BackColor = System.Drawing.Color.Transparent;
-            this.label15.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label15.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(19)))), ((int)(((byte)(19)))));
-            this.label15.Location = new System.Drawing.Point(37, 280);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(53, 20);
-            this.label15.TabIndex = 0;
-            this.label15.Text = "User 3";
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.BackColor = System.Drawing.Color.Transparent;
-            this.label12.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(19)))), ((int)(((byte)(19)))));
-            this.label12.Location = new System.Drawing.Point(37, 218);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(53, 20);
-            this.label12.TabIndex = 0;
-            this.label12.Text = "User 2";
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.BackColor = System.Drawing.Color.Transparent;
-            this.label10.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(19)))), ((int)(((byte)(19)))));
-            this.label10.Location = new System.Drawing.Point(37, 161);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(53, 20);
-            this.label10.TabIndex = 0;
-            this.label10.Text = "User 1";
             // 
             // label8
             // 
@@ -844,7 +719,7 @@ namespace KafePlusPlus2020
             this.panel15.Controls.Add(this.label21);
             this.panel15.Controls.Add(this.label19);
             this.panel15.Controls.Add(this.label14);
-            this.panel15.Location = new System.Drawing.Point(10, 72);
+            this.panel15.Location = new System.Drawing.Point(11, 18);
             this.panel15.Name = "panel15";
             this.panel15.Size = new System.Drawing.Size(622, 460);
             this.panel15.TabIndex = 8;
@@ -955,16 +830,42 @@ namespace KafePlusPlus2020
             this.label14.TabIndex = 0;
             this.label14.Text = "Gelir İstatistikleri";
             // 
+            // panel16
+            // 
+            this.panel16.Controls.Add(this.panel15);
+            this.panel16.Controls.Add(this.panel2);
+            this.panel16.Location = new System.Drawing.Point(0, 115);
+            this.panel16.Name = "panel16";
+            this.panel16.Size = new System.Drawing.Size(1085, 497);
+            this.panel16.TabIndex = 9;
+            // 
+            // button2
+            // 
+            this.button2.ForeColor = System.Drawing.Color.Black;
+            this.button2.Location = new System.Drawing.Point(64, 45);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(75, 23);
+            this.button2.TabIndex = 10;
+            this.button2.Text = "button2";
+            this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click_1);
+            // 
+            // timer2
+            // 
+            this.timer2.Interval = 1;
+            this.timer2.Tick += new System.EventHandler(this.timer2_Tick);
+            // 
             // Rapor
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(247)))), ((int)(((byte)(247)))));
-            this.ClientSize = new System.Drawing.Size(1085, 587);
+            this.ClientSize = new System.Drawing.Size(1085, 630);
+            this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.panel15);
-            this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel7);
+            this.Controls.Add(this.button2);
+            this.Controls.Add(this.panel16);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
@@ -988,13 +889,13 @@ namespace KafePlusPlus2020
             this.groupBox2.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            this.panel13.ResumeLayout(false);
-            this.panel10.ResumeLayout(false);
-            this.panel5.ResumeLayout(false);
+            this.panel17.ResumeLayout(false);
+            this.panel17.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel15.ResumeLayout(false);
             this.panel15.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart2)).EndInit();
+            this.panel16.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -1043,18 +944,6 @@ namespace KafePlusPlus2020
         private System.Windows.Forms.Timer timer1;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Panel panel13;
-        private System.Windows.Forms.Panel panel14;
-        private System.Windows.Forms.Panel panel10;
-        private System.Windows.Forms.Panel panel11;
-        private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.Label label18;
-        private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Panel panel15;
         private Chart chart2;
         private System.Windows.Forms.Label label14;
@@ -1062,5 +951,9 @@ namespace KafePlusPlus2020
         private System.Windows.Forms.Label label20;
         private System.Windows.Forms.Label label21;
         private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.Panel panel16;
+        private System.Windows.Forms.Panel panel17;
+        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Timer timer2;
     }
 }

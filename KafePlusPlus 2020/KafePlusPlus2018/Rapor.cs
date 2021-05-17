@@ -115,33 +115,97 @@ namespace KafePlusPlus2020
             return series1;
         }
 
-        float length = 0;
-        int k = 0;
-        static float user1 = 200;
-        static float user2 = 200;
-        static float user3 = 3200;
-        static float user4 = 3200;
-        float top = user1 + user2 + user3 + user4;
+        Dictionary<string, int> personeller = new Dictionary<string, int>();
+        void personelHesapla()
+        {
+            foreach (var item in bag.HashGetAll("Yonetim"))
+            {
+                if (item.Value.ToString().Split(';')[1] == "Personel")
+                    personeller.Add(item.Value.ToString().Split(';')[0], 0);
+            }
+            for (int i = 0; i < bag.ListLength("Rapor"); i++)
+            {
+                string[] veri = bag.ListGetByIndex("Rapor", i).ToString().Split(';');
+                string[] kisiler = veri[1].Split('&');
+                for (int j = 0; j < kisiler.Length; j++)
+                {
+                    string kisi = kisiler[j].Split('|')[0];
+                    if (personeller.ContainsKey(kisi))
+                    {
+                        top++;
+                        personeller[kisi] = personeller[kisi] + 1;
+                    }
+                }
+            }
+        }
 
-        float barwidth = 0, yuzde = 0;
-        float barwidth2 = 0, yuzde2 = 0;
-        float barwidth3 = 0, yuzde3 = 0;
-        float barwidth4 = 0, yuzde4 = 0;
+        void perisYap(Dictionary<string, int> personeller)
+        {
+            panel17.Controls.Clear();
+            Panel panel = new Panel();
+            panel.Dock = DockStyle.Bottom;
+            panel.Size = new Size(398, 34);
+            panel17.Controls.Add(panel);
+            int i = 0, lbl1_Y = 0, pnl1_Y = 0;
+            foreach (var item in personeller)
+            {
+                Label lbl1 = new Label();
+                Label lbl2 = new Label();
+                Panel pnl1 = new Panel();
+                Panel pnl2 = new Panel();
+                i++;
+                lbl1.AutoSize = true;
+                lbl1.BackColor = Color.Transparent;
+                lbl1.Font = new Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 162);
+                lbl1.ForeColor = Color.FromArgb(20, 19, 19);
+                if (i == 1) lbl1.Location = new Point(3, 2);
+                else lbl1.Location = new Point(3, pnl1_Y + lbl1.Size.Height + 2);
+                lbl1_Y = lbl1.Location.Y;
+                lbl1.Name = "per_lbl1_" + i;
+                lbl1.Size = new Size(53, 20);
+                lbl1.Text = item.Key;
+
+                pnl1.Location = new Point(8, lbl1_Y + lbl1.Size.Height + 5);
+                pnl1_Y = pnl1.Location.Y;
+                pnl1.Name = "per_pnl1_" + i;
+                pnl1.Size = new Size(310, 10);
+                pnl1.TabIndex = 3;
+
+
+                lbl2.BackColor = Color.Transparent;
+                lbl2.Font = new Font("Century Gothic", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+                lbl2.ForeColor = Color.FromArgb(64, 64, 64);
+                lbl2.Location = new Point(pnl1.Location.X + pnl1.Width + 5, pnl1_Y - 5);
+                lbl2.Name = "per_lbl2_" + i;
+                lbl2.Size = new Size(53, 14);
+                float length = pnl1.Width;
+                float barwidth = (length / top * item.Value);
+                float yuzde = ((float)barwidth / (float)length * 100);
+                lbl2.Text = Math.Round(yuzde, 1) + "%";
+                lbl2.TextAlign = ContentAlignment.MiddleLeft;
+
+                pnl2.BackColor = Color.FromArgb(255, 20, 59);
+                pnl2.Dock = DockStyle.Left;
+                pnl2.Location = new Point(0, 0);
+                pnl2.Name = "per_pnl2_" + i;
+                pnl2.Size = new Size(0, 10);
+                barlar.Add("per_pnl2_" + i, (int)barwidth);
+
+                pnl1.Controls.Add(pnl2);
+                panel17.Controls.Add(lbl1);
+                panel17.Controls.Add(lbl2);
+                panel17.Controls.Add(pnl1);
+            }
+        }
+        Dictionary<string, int> barlar = new Dictionary<string, int>();
+        float top = 0;
+
         private void Rapor_Load(object sender, EventArgs e)
         {
-
-            length = panel3.Width;
-            barwidth = (length / top * user1);
-            yuzde = ((float)barwidth / (float)length * 100);
-
-            barwidth2 = (length / top * user2);
-            yuzde2 = ((float)barwidth2 / (float)length * 100);
-
-            barwidth3 = (length / top * user3);
-            yuzde3 = ((float)barwidth3 / (float)length * 100);
-
-            barwidth4 = (length / top * user4);
-            yuzde4 = ((float)barwidth4 / (float)length * 100);
+            panel7.Size = new Size(1085,497);
+            panel7.Location = new Point(1085, 115);
+            personelHesapla();
+            perisYap(personeller);
 
             timer1.Enabled = true;
 
@@ -159,22 +223,15 @@ namespace KafePlusPlus2020
             dateTimePicker2.Value = DateTime.Now;
         }
 
+        int k = 0;
         private void timer1_Tick_1(object sender, EventArgs e)
         {
-            k++;
-            label11.Text = (int)yuzde + "%";
-            label13.Text = (int)yuzde2 + "%";
-            label16.Text = (int)yuzde3 + "%";
-            label18.Text = (int)yuzde4 + "%";
-            if (k < barwidth)
-                panel4.Size = new Size(k, panel4.Height);
-            if (k < barwidth2)
-                panel6.Size = new Size(k, panel6.Height);
-            if (k < barwidth3)
-                panel11.Size = new Size(k, panel11.Height);
-            if (k < barwidth4)
-                panel14.Size = new Size(k, panel14.Height);
-            else if(k > barwidth4 && k > barwidth3 && k > barwidth2 && k > barwidth) timer1.Enabled = false;
+            foreach (var item in barlar)
+            {
+                k++;
+                if (item.Value > k)
+                    panel17.Controls[item.Key.Replace("pnl2", "pnl1")].Controls[item.Key].Size = new Size(k, 10);
+            }
         }
 
         private void Rapor_FormClosed(object sender, FormClosedEventArgs e)
@@ -219,29 +276,33 @@ namespace KafePlusPlus2020
         {
             chart2.Series["grafik"].Points.Clear();
 
-
-
-            foreach (var item in rapor)
+            for (int i = 0; i < aylar.Length; i++)
             {
-                string s1 = "", s2 = "";
-                if (checkBox6.Checked)
+                foreach (var item in rapor)
                 {
-                    s1 += dateTimePicker2.Value.Day.ToString();
-                    s2 += item.Key.Day;
-                }
-                if (checkBox7.Checked)
-                {
-                    s1 += "." + dateTimePicker2.Value.Month.ToString();
-                    s2 += "." + item.Key.Month;
-                }
-                if (checkBox8.Checked)
-                {
-                    s1 += "." + dateTimePicker2.Value.Year.ToString();
-                    s2 += "." + item.Key.Year;
-                }
-                if (s1 == s2)
-                {
-                    chart2.Series["grafik"].Points.AddXY(item.Key.Day + " " + aylar[Convert.ToByte(item.Key.Month) - 1] + " " + item.Key.Year, item.Value);
+                    if (aylar[Convert.ToByte(item.Key.Month) - 1] == aylar[i])
+                    {
+                        string s1 = "", s2 = "";
+                        if (checkBox6.Checked)
+                        {
+                            s1 += dateTimePicker2.Value.Day.ToString();
+                            s2 += item.Key.Day;
+                        }
+                        if (checkBox7.Checked)
+                        {
+                            s1 += "." + dateTimePicker2.Value.Month.ToString();
+                            s2 += "." + item.Key.Month;
+                        }
+                        if (checkBox8.Checked)
+                        {
+                            s1 += "." + dateTimePicker2.Value.Year.ToString();
+                            s2 += "." + item.Key.Year;
+                        }
+                        if (s1 == s2)
+                        {
+                            chart2.Series["grafik"].Points.AddXY(item.Key.Day + " " + aylar[Convert.ToByte(item.Key.Month) - 1] + " " + item.Key.Year, item.Value);
+                        }
+                    }
                 }
             }
         }
@@ -262,7 +323,52 @@ namespace KafePlusPlus2020
         {
         }
 
+        private void button2_Click(object sender, EventArgs e)
+        {
+            foreach (Control c in this.Controls)
+            {
+                MessageBox.Show(c.Name);
+                //c.Visible = false;
+                this.Controls[c.Name].Visible = false;
+            }
+        }
 
+        private void button2_Click_1(object sender, EventArgs e)
+        {
+            timer2.Enabled = true;
+        }
+        bool durum = false;
+        private void timer2_Tick(object sender, EventArgs e)
+        {
+            if (durum == true && timer2.Enabled == true)
+            {
+                if (panel16.Location.X < 0)
+                {
+                    button2.Text = "true";
+                    if (panel16.Location.X + 20 < 0)
+                    {
+                        panel16.Location = new Point(panel16.Location.X + 20, panel16.Location.Y);
+                    }
+                    else panel16.Location = new Point(0, panel16.Location.Y);
+                    panel7.Location = new Point(panel7.Location.X + 20, panel7.Location.Y);
+                }
+                else { timer2.Enabled = false; durum = false; button2.Text = "false"; }
+            }
+            else if (durum == false && timer2.Enabled == true)
+            {
+                if (panel16.Location.X > panel16.Size.Width * -1)
+                {
+                    button2.Text = "true";
+                    panel16.Location = new Point(panel16.Location.X - 20, panel16.Location.Y);
+                    if (panel7.Location.X - 20 > 0)
+                    {
+                        panel7.Location = new Point(panel7.Location.X - 20, panel7.Location.Y);
+                    }
+                    else panel7.Location = new Point(0, panel7.Location.Y);
+                }
+                else { timer2.Enabled = false; durum = true; button2.Text = "false"; }
+            }
+        }
 
         void prw_Click(object sender, EventArgs e)
         {

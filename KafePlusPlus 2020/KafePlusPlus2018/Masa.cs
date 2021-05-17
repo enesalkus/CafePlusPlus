@@ -8,6 +8,7 @@ using System.Data;
 using System.Data.OleDb;
 using System.Diagnostics;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -669,10 +670,13 @@ namespace KafePlusPlus2019
             }
         }
 
+        public static ArrayList hesap = new ArrayList();
+
         float toplam = 0;
         private void HesabiOde_Click(object sender, EventArgs e)
         {
             //try {
+            hesap.Clear();
                 if (ListSepet.Items.Count > 0)
                 {
                     panel1.Dock = DockStyle.None; panel1.Visible = false;
@@ -683,17 +687,18 @@ namespace KafePlusPlus2019
                     for (int i = 0; i < listeler.Count; i++)
                     {
                         float tFiyat = 0;
-                    foreach (var item in bag.HashGetAll("Urunler"))
-                    {
-                        if (listeler.ElementAt(i).Key == item.Name)
+                        foreach (var item in bag.HashGetAll("Urunler"))
                         {
-                            if (item.Value.ToString().Split(';')[0] != "")
-                                tFiyat = float.Parse(item.Value.ToString().Split(';')[0]) * listeler.ElementAt(i).Value;
-                            break;
+                            if (listeler.ElementAt(i).Key == item.Name)
+                            {
+                                if (item.Value.ToString().Split(';')[0] != "")
+                                    tFiyat = float.Parse(item.Value.ToString().Split(';')[0]) * listeler.ElementAt(i).Value;
+                                break;
+                            }
                         }
-                    }
                         toplam += tFiyat;
                         ListSiparis2.Items.Add(listeler.ElementAt(i).Key + " (" + listeler.ElementAt(i).Value + " Adet) : " + tFiyat + "TL");
+                        hesap.Add(listeler.ElementAt(i).Key + ";" + listeler.ElementAt(i).Value + ";" + tFiyat);
                     }
                     
                     if (Genel.MasaNo.Contains("Ortak Masa"))
@@ -716,6 +721,20 @@ namespace KafePlusPlus2019
             else bag.HashSet("Masalar", Genel.MasaNo, ";;;");
             MessageBox.Show("Hesap ödendi ve masa kapatıldı!", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Information); this.Close();
             //Adisyona fiş gönderilicek..
+            
+            //try
+            //{
+                Adisyon.printFont = new Font("Lucida Console", 9);
+                PrintDocument pd = new PrintDocument();
+                pd.PrinterSettings.PrinterName = "XP-80";
+                pd.PrintPage += new PrintPageEventHandler(Adisyon.pd_PrintPage);
+                pd.Print();
+            //}
+            //catch (Exception ex)
+            //{
+            //    MessageBox.Show(ex.Message);
+            //}
+
 
             //} catch { MessageBox.Show("Ödeme yapılırken bir sorun oluştu!" + Genel.Destek + "\n\nHata Kodu: 311", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Warning); this.Close(); }
         }
