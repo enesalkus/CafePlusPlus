@@ -3,12 +3,12 @@
 <Ayarlar>
   <GenelAyarlar>
     <KafeAdi></KafeAdi>
-    <KafeIsim>KafePlusPlus 2021</KafeIsim>
+    <KafeIsim>Liva</KafeIsim>
     <KafeLogo>C:\Users\NS\Enes Alkuş Logo\logo1.png</KafeLogo>
     <KafeLogoYol>C:\Users\NS\Enes Alkuş Logo\logo1.png</KafeLogoYol>
     <MasaBoyutlari>x90</MasaBoyutlari>
     <AracCubugu>On</AracCubugu>
-    <SifresizMasa>On</SifresizMasa>
+    <SifresizMasa>Off</SifresizMasa>
     <EkranKlavyesi>On</EkranKlavyesi>
     <UrunIkonlari>On</UrunIkonlari>
     <UyariSuresi>15 dakika</UyariSuresi>

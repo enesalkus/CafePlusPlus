@@ -275,7 +275,7 @@
             this.MinimizeBox = false;
             this.Name = "Giris";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Giriş -";
+            this.Text = "Giriş - ";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Giris_FormClosed);
             this.Load += new System.EventHandler(this.Giris_Load);
             this.SagPanel.ResumeLayout(false);

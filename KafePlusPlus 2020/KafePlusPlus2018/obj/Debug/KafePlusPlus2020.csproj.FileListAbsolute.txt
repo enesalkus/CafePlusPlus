@@ -444,3 +444,5 @@ C:\Users\NS\Documents\GitHub\CafePlusPlus\KafePlusPlus 2020\KafePlusPlus2018\bin
 C:\Users\NS\Documents\GitHub\CafePlusPlus\KafePlusPlus 2020\KafePlusPlus2018\bin\Debug\System.Threading.Channels.xml
 C:\Users\NS\Documents\GitHub\CafePlusPlus\KafePlusPlus 2020\KafePlusPlus2018\bin\Debug\System.Threading.Tasks.Extensions.xml
 C:\Users\NS\Documents\GitHub\CafePlusPlus\KafePlusPlus 2020\KafePlusPlus2018\obj\Debug\KafePlusPlus2020.csproj.CopyComplete
+C:\Users\NS\Documents\GitHub\CafePlusPlus\KafePlusPlus 2020\KafePlusPlus2018\obj\Debug\KafePlusPlus2020.Rapor2.resources
+C:\Users\NS\Documents\GitHub\CafePlusPlus\KafePlusPlus 2020\KafePlusPlus2018\obj\Debug\KafePlusPlus2020.CheckBoxUC.resources

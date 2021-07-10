@@ -35,21 +35,23 @@
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.linkLabel1 = new System.Windows.Forms.LinkLabel();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.SuspendLayout();
             // 
             // ListSepet
             // 
-            this.ListSepet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.ListSepet.BackColor = System.Drawing.Color.White;
+            this.ListSepet.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.ListSepet.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.ListSepet.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.ListSepet.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.ListSepet.HideSelection = false;
             this.ListSepet.LargeImageList = this.ResimListesi2;
-            this.ListSepet.Location = new System.Drawing.Point(0, 44);
+            this.ListSepet.Location = new System.Drawing.Point(0, 47);
             this.ListSepet.MultiSelect = false;
             this.ListSepet.Name = "ListSepet";
             this.ListSepet.ShowItemToolTips = true;
-            this.ListSepet.Size = new System.Drawing.Size(598, 275);
+            this.ListSepet.Size = new System.Drawing.Size(598, 272);
             this.ListSepet.SmallImageList = this.ResimListesi2;
             this.ListSepet.TabIndex = 234234;
             this.ListSepet.UseCompatibleStateImageBehavior = false;
@@ -95,11 +97,21 @@
             this.linkLabel1.Text = "Not Oku";
             this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
             // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel1.Location = new System.Drawing.Point(0, 46);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(598, 1);
+            this.panel1.TabIndex = 234237;
+            // 
             // Preview
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(598, 319);
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.linkLabel1);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
@@ -124,5 +136,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.LinkLabel linkLabel1;
+        private System.Windows.Forms.Panel panel1;
     }
 }

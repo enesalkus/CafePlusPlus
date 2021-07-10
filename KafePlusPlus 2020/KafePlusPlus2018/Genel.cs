@@ -8,12 +8,13 @@ namespace KafePlusPlus2019
 {
     class Genel
     {
-        public static string Isletme = "KafePlusPlus 2020";
+        public static string Isletme = "CafePlusPlus";
         public static string Sifre = "4444";
-        public static string AdSoyad = "KafePlusPlus 2020";
+        public static string AdSoyad = "CafePlusPlus";
         public static string MasaNo = "Masa 1";
-        public static string Prefix = "KafePlusPlus | 2020";
-        public static string Web = "www.ucuzyazilim.net";
+        public static string Prefix = "CafePlusPlus";
+        public static string Web = "www.enesalkus.com";
+        public static int AdisyonMM = 58;
         public static string Tel = "0 (539) 311 88 42";
         public static string Reklam = Prefix + "    ●    " + Web + "    ●    " + Tel;
         public static string Destek = "\nTeknik destek almanız önerilir.";

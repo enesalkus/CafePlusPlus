@@ -19,7 +19,7 @@ namespace KafePlusPlus2020
         private static string donustur(string icerik)
         {
             string[] veri = icerik.Split(';');
-            int max = 27; string sonuc = veri[0];
+            int max = (Genel.AdisyonMM / 2) - 2; string sonuc = veri[0];
             if (veri[0].Contains("@") && veri.Length == 1)
             {
                 veri[0] = veri[0].Replace("@", "");
@@ -63,7 +63,7 @@ namespace KafePlusPlus2020
             return sonuc;
         }
 
-        // The PrintPage event is raised for each page to be printed.
+
         public static void pd_PrintPage(object sender, PrintPageEventArgs ev)
         {
             float linesPerPage = 0;
@@ -71,7 +71,6 @@ namespace KafePlusPlus2020
             int count = 1;
             string line = null;
 
-            // Calculate the number of lines per page.
             linesPerPage = ev.MarginBounds.Height / printFont.GetHeight(ev.Graphics);
 
             // Print each line of the file.
@@ -86,7 +85,7 @@ namespace KafePlusPlus2020
             //}
 
             count++;
-            ev.Graphics.DrawString(donustur("@CafePlusPlus"), printFont, Brushes.Black, 0, yPos, new StringFormat());
+            ev.Graphics.DrawString(donustur("@" + Genel.Isletme), printFont, Brushes.Black, 0, yPos, new StringFormat());
             yPos = (count * printFont.GetHeight(ev.Graphics));
             ev.Graphics.DrawString(donustur("@" + Genel.MasaNo), printFont, Brushes.Black, 0, yPos, new StringFormat());
             count++;
@@ -106,11 +105,8 @@ namespace KafePlusPlus2020
             ev.Graphics.DrawString(" ", printFont, Brushes.Black, 0, yPos, new StringFormat());
             count++;
             yPos = (count * printFont.GetHeight(ev.Graphics));
-            ev.Graphics.DrawString(" ", printFont, Brushes.Black, 0, yPos, new StringFormat());
-            count++;
-            yPos = (count * printFont.GetHeight(ev.Graphics));
             ev.Graphics.DrawString(donustur("@Yine bekleriz.."), printFont, Brushes.Black, 0, yPos, new StringFormat());
-            // If more lines exist, print another page.
+
             if (line != null) ev.HasMorePages = true;
             else ev.HasMorePages = false;
         }

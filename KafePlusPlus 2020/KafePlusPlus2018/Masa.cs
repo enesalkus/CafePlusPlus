@@ -505,8 +505,8 @@ namespace KafePlusPlus2019
                         bag.HashSet("Masalar", Genel.MasaNo, zaman.ToString() + ";" + zaman.ToString() + ";" + veris[2] + ";" + icerik);
                     else if (ilk == false)
                         bag.HashSet("Masalar", Genel.MasaNo, bag.HashGet("Masalar", Genel.MasaNo).ToString().Split(';')[0] + ";" + zaman.ToString() + ";" + veris[2] + ";" + icerik);
-                    
 
+                    bag.HashSet("PersonelLog", DateTime.Now.ToString(), AnaMenu.kul_id + ";" + Genel.MasaNo + ";Sipariş Alındı");
 
                     ListSiparis.Items.Clear();
                     if (KategoriMenusu.Text != "Arama Ekranı") { menuDoldur(); KategoriMenusu.Text = "Sayfa 1"; }
@@ -716,24 +716,25 @@ namespace KafePlusPlus2019
             DateTime simdi = DateTime.Now;  DateTime acls = Convert.ToDateTime(veri[0]);
             string zaman = (simdi - acls).Hours + ":" + (simdi - acls).Minutes + ":" + (simdi - acls).Seconds;
             string kayit = Genel.MasaNo + ";" + veri[3] + ";" + Genel.AdSoyad + ";" + AnaMenu.kul_id + ";" + toplam + ";" + zaman + ";" + DateTime.Now + ";" + (KartIleOdeme.Checked ? "1" : "0") + ";";
-            bag.ListLeftPush("Rapor", kayit);
+            //bag.ListLeftPush("Rapor", kayit);
             if (Genel.MasaNo.Contains("Ortak Masa")) Fonksiyon.omAyir(Genel.MasaNo);
             else bag.HashSet("Masalar", Genel.MasaNo, ";;;");
             MessageBox.Show("Hesap ödendi ve masa kapatıldı!", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Information); this.Close();
             //Adisyona fiş gönderilicek..
-            
-            //try
-            //{
+
+            try
+            {
+                Genel.AdisyonMM = int.Parse(bag.HashGet("Ayarlar", "Adisyon"));
                 Adisyon.printFont = new Font("Lucida Console", 9);
                 PrintDocument pd = new PrintDocument();
-                pd.PrinterSettings.PrinterName = "XP-80";
+                pd.PrinterSettings.PrinterName = "XP-80C";
                 pd.PrintPage += new PrintPageEventHandler(Adisyon.pd_PrintPage);
                 pd.Print();
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show(ex.Message);
-            //}
+            }
+            catch
+            {
+                //MessageBox.Show(ex.Message);
+            }
 
 
             //} catch { MessageBox.Show("Ödeme yapılırken bir sorun oluştu!" + Genel.Destek + "\n\nHata Kodu: 311", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Warning); this.Close(); }

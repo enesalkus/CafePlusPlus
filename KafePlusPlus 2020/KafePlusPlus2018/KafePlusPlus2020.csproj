@@ -122,6 +122,14 @@
     <Compile Include="Ayarlar.Designer.cs">
       <DependentUpon>Ayarlar.cs</DependentUpon>
     </Compile>
+    <Compile Include="CheckBoxUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="CheckBoxUC.Designer.cs">
+      <DependentUpon>CheckBoxUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DB\PersonelLogDB.cs" />
+    <Compile Include="DB\RaporDB.cs" />
     <Compile Include="Fonksiyon.cs" />
     <Compile Include="Genel.cs" />
     <Compile Include="Giris.cs">
@@ -141,6 +149,12 @@
     </Compile>
     <Compile Include="Rapor.Designer.cs">
       <DependentUpon>Rapor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Rapor2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Rapor2.Designer.cs">
+      <DependentUpon>Rapor2.cs</DependentUpon>
     </Compile>
     <Compile Include="Kontrol.cs" />
     <Compile Include="Masa.cs">
@@ -176,6 +190,9 @@
     <EmbeddedResource Include="Ayarlar.resx">
       <DependentUpon>Ayarlar.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CheckBoxUC.resx">
+      <DependentUpon>CheckBoxUC.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Giris.resx">
       <DependentUpon>Giris.cs</DependentUpon>
     </EmbeddedResource>
@@ -184,6 +201,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Rapor.resx">
       <DependentUpon>Rapor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Rapor2.resx">
+      <DependentUpon>Rapor2.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Masa.resx">
       <DependentUpon>Masa.cs</DependentUpon>
