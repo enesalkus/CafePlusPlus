@@ -502,11 +502,16 @@ namespace KafePlusPlus2019
                     DateTime zaman = Convert.ToDateTime(DateTime.Now.Day + "." + DateTime.Now.Month + "." + DateTime.Now.Year + " " + DateTime.Now.Hour + ":" + DateTime.Now.Minute);
                     string[] veris = bag.HashGet("Masalar", Genel.MasaNo).ToString().Split(';');
                     if (ilk == true)
+                    {
                         bag.HashSet("Masalar", Genel.MasaNo, zaman.ToString() + ";" + zaman.ToString() + ";" + veris[2] + ";" + icerik);
+                        bag.HashSet("PersonelLog", DateTime.Now.ToString(), AnaMenu.kul_id + ";" + Genel.MasaNo + ";Masa Açıldı");
+                    }
                     else if (ilk == false)
+                    {
                         bag.HashSet("Masalar", Genel.MasaNo, bag.HashGet("Masalar", Genel.MasaNo).ToString().Split(';')[0] + ";" + zaman.ToString() + ";" + veris[2] + ";" + icerik);
+                        bag.HashSet("PersonelLog", DateTime.Now.ToString(), AnaMenu.kul_id + ";" + Genel.MasaNo + ";Sipariş Alındı");
+                    }
 
-                    bag.HashSet("PersonelLog", DateTime.Now.ToString(), AnaMenu.kul_id + ";" + Genel.MasaNo + ";Sipariş Alındı");
 
                     ListSiparis.Items.Clear();
                     if (KategoriMenusu.Text != "Arama Ekranı") { menuDoldur(); KategoriMenusu.Text = "Sayfa 1"; }

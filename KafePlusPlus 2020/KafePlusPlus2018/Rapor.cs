@@ -2,6 +2,8 @@
 using KafePlusPlus2020.DB;
 using StackExchange.Redis;
 using System;
+using System.Runtime.InteropServices;
+using System.Diagnostics;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -22,18 +24,78 @@ namespace KafePlusPlus2020
         IDatabase bag = muxer.GetDatabase(Genel.dbID);
 
         Dictionary<string, int> siparisSkor = new Dictionary<string, int>();
+        Dictionary<string, double> kazancSkor = new Dictionary<string, double>();
         List<RaporDB> rapor = new List<RaporDB>();
         List<PersonelLogDB> personelLog = new List<PersonelLogDB>();
 
+        string pisdesc = "Personellerinizin sipariş alma sıklıklarını bu listede görebilirsiniz.";
+        string misdesc = "En çok kazanan masalarınızı bu listede görebilirsiniz.";
+
         void skorHesapla()
         {
+            Dictionary<string, int> ss = new Dictionary<string, int>();
+            Dictionary<string, double> ks = new Dictionary<string, double>();
+            kazancSkor.Clear();
+            siparisSkor.Clear();
+            foreach (var item in rapor)
+            {
+                if (p1_ay.Secim)
+                {
+                    if (!item.masaNo.Contains("Ortak") && item.ID.Month == dateTimePicker1.Value.Month && item.ID.Year == dateTimePicker1.Value.Year)
+                    {
+                        misdesc = item.ID.Year + " yılı " + aylar[item.ID.Month - 1] + " ayındaki en çok kazanan masalarınızı bu listede görebilirsiniz.";
+                        if (ks.ContainsKey(item.masaNo)) ks[item.masaNo] += item.masaTutar;
+                        else ks.Add(item.masaNo, item.masaTutar);
+                    }
+                }
+                else
+                {
+                    if (!item.masaNo.Contains("Ortak") && item.ID.Year == dateTimePicker1.Value.Year)
+                    {
+                        misdesc = item.ID.Year + " yılındaki en çok kazanan masalarınızı bu listede görebilirsiniz.";
+                        if (ks.ContainsKey(item.masaNo)) ks[item.masaNo] += item.masaTutar;
+                        else ks.Add(item.masaNo, item.masaTutar);
+                    }
+                }
+            }
+            int lngth = ks.Count;
+            for (int i = 0; i < lngth; i++)
+            {
+                KeyValuePair<string, double> max = new KeyValuePair<string, double>("", 0);
+                foreach (var item in ks)
+                { if (max.Value < item.Value) max = item; }
+                ks.Remove(max.Key);
+                kazancSkor.Add(max.Key, max.Value);
+            }
             foreach (var item in personelLog)
             {
-                if (item.Islem == "Sipariş Alındı")
+                if (p1_ay.Secim)
                 {
-                    if (siparisSkor.ContainsKey(item.Personel)) siparisSkor[item.Personel]++;
-                    else siparisSkor.Add(item.Personel, 1);
+                    if ((item.Islem == "Sipariş Alındı" || item.Islem == "Masa Açıldı") && item.ID.Month == dateTimePicker1.Value.Month && item.ID.Year == dateTimePicker1.Value.Year)
+                    {
+                        pisdesc = item.ID.Year + " yılı " + aylar[item.ID.Month - 1] + " ayındaki personellerinizin sipariş alma sıklıklarını bu listede görebilirsiniz.";
+                        if (ss.ContainsKey(item.Personel)) ss[item.Personel]++;
+                        else ss.Add(item.Personel, 1);
+                    }
                 }
+                else
+                {
+                    if ((item.Islem == "Sipariş Alındı" || item.Islem == "Masa Açıldı") && item.ID.Year == dateTimePicker1.Value.Year)
+                    {
+                        pisdesc = item.ID.Year + " yılındaki personellerinizin sipariş alma sıklıklarını bu listede görebilirsiniz.";
+                        if (ss.ContainsKey(item.Personel)) ss[item.Personel]++;
+                        else ss.Add(item.Personel, 1);
+                    }
+                }
+            }
+            lngth = ss.Count;
+            for (int i = 0; i < lngth; i++)
+            {
+                KeyValuePair<string, int> max = new KeyValuePair<string, int>("", 0);
+                foreach (var item in ss)
+                { if (max.Value < item.Value) max = item; }
+                ss.Remove(max.Key);
+                siparisSkor.Add(max.Key, max.Value);
             }
         }
 
@@ -73,9 +135,79 @@ namespace KafePlusPlus2020
 
         Dictionary<string, int> barlar = new Dictionary<string, int>();
         float top = 0;
+        double tops = 0;
+
+
+        void masisYap(Dictionary<string, double> masalar)
+        {
+            panel17.Visible = false;
+            label9.Text = misdesc;
+            panel17.Controls.Clear();
+            barlar.Clear();
+            Panel panel = new Panel();
+            panel.Dock = DockStyle.Bottom;
+            panel.Size = new Size(398, 34);
+            panel17.Controls.Add(panel);
+            int i = 0, lbl1_Y = 0, pnl1_Y = 0;
+            tops = 0;
+            foreach (var item in masalar)
+            { tops += item.Value; }
+            foreach (var item in masalar)
+            {
+                Label lbl1 = new Label();
+                Label lbl2 = new Label();
+                Panel pnl1 = new Panel();
+                Panel pnl2 = new Panel();
+                i++;
+                lbl1.AutoSize = true;
+                lbl1.BackColor = Color.Transparent;
+                lbl1.Font = new Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 162);
+                lbl1.ForeColor = Color.FromArgb(20, 19, 19);
+                if (i == 1) lbl1.Location = new Point(3, 2);
+                else lbl1.Location = new Point(3, pnl1_Y + lbl1.Size.Height + 2);
+                lbl1_Y = lbl1.Location.Y;
+                lbl1.Name = "per_lbl1_" + i;
+                lbl1.Size = new Size(53, 20);
+                lbl1.Text = item.Key;
+
+                pnl1.Location = new Point(8, lbl1_Y + lbl1.Size.Height + 5);
+                pnl1_Y = pnl1.Location.Y;
+                pnl1.Name = "per_pnl1_" + i;
+                pnl1.Size = new Size(310, 10);
+
+                lbl2.BackColor = Color.Transparent;
+                lbl2.Font = new Font("Century Gothic", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+                lbl2.ForeColor = Color.FromArgb(64, 64, 64);
+                lbl2.Location = new Point(pnl1.Location.X + pnl1.Width + 5, pnl1_Y - 5);
+                lbl2.Name = "per_lbl2_" + i;
+                lbl2.Size = new Size(53, 14);
+                float length = pnl1.Width;
+                float barwidth = (length / float.Parse(tops.ToString()) * float.Parse(item.Value.ToString()));
+                float yuzde = ((float)barwidth / (float)length * 100);
+                lbl2.Text = Math.Round(yuzde, 1) + "%";
+                lbl2.TextAlign = ContentAlignment.MiddleLeft;
+
+                pnl2.BackColor = Color.FromArgb(255, 20, 59);
+                pnl2.Dock = DockStyle.Left;
+                pnl2.Location = new Point(0, 0);
+                pnl2.Name = "per_pnl2_" + i;
+                pnl2.Size = new Size((int)barwidth, 10);
+                barlar.Add("per_pnl2_" + i, (int)barwidth);
+
+                pnl1.Controls.Add(pnl2);
+                panel17.Controls.Add(lbl1);
+                panel17.Controls.Add(lbl2);
+                panel17.Controls.Add(pnl1);
+            }
+            panel17.Visible = true;
+        }
+
         void perisYap(Dictionary<string, int> personeller)
         {
+            panel17.Visible = false;
+            label9.Text = pisdesc;
             panel17.Controls.Clear();
+            barlar.Clear();
             Panel panel = new Panel();
             panel.Dock = DockStyle.Bottom;
             panel.Size = new Size(398, 34);
@@ -100,7 +232,9 @@ namespace KafePlusPlus2020
                 lbl1_Y = lbl1.Location.Y;
                 lbl1.Name = "per_lbl1_" + i;
                 lbl1.Size = new Size(53, 20);
-                lbl1.Text = bag.HashGet("Yonetim", item.Key).ToString().Split(';')[0];
+                RedisValue rv = bag.HashGet("Yonetim", item.Key);
+                if (rv.HasValue) lbl1.Text = rv.ToString().Split(';')[0];
+                else lbl1.Text = "Bilinmeyen kullanıcı.";
 
                 pnl1.Location = new Point(8, lbl1_Y + lbl1.Size.Height + 5);
                 pnl1_Y = pnl1.Location.Y;
@@ -123,7 +257,7 @@ namespace KafePlusPlus2020
                 pnl2.Dock = DockStyle.Left;
                 pnl2.Location = new Point(0, 0);
                 pnl2.Name = "per_pnl2_" + i;
-                //pnl2.Size = new Size((int)barwidth, 10);
+                pnl2.Size = new Size((int)barwidth, 10);
                 barlar.Add("per_pnl2_" + i, (int)barwidth);
 
                 pnl1.Controls.Add(pnl2);
@@ -131,9 +265,11 @@ namespace KafePlusPlus2020
                 panel17.Controls.Add(lbl2);
                 panel17.Controls.Add(pnl1);
             }
+            panel17.Visible = true;
         }
         private void Rapor_Load(object sender, EventArgs e)
         {
+            page2.Visible = false;
             page1.Dock = DockStyle.Fill;
             page2.Dock = DockStyle.Fill;
             page1.BringToFront();
@@ -142,7 +278,7 @@ namespace KafePlusPlus2020
             this.chart2.Series.Add(chartOlustur("grafik"));
             skorHesapla();
             perisYap(siparisSkor);
-            timer1.Enabled = true;
+            timer1.Enabled = false;
             btn1_Click(btn1, new EventArgs());
         }
 
@@ -221,6 +357,8 @@ namespace KafePlusPlus2020
             return gun;
         }
 
+        byte sp_stage = 0;
+
         string[] aylar = { "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık" };
         private void btn1_Click(object sender, EventArgs e)
         {
@@ -271,6 +409,9 @@ namespace KafePlusPlus2020
                 chart2.Series["grafik"].Points.Clear();
             }
             label19.Text = "₺" + String.Format("{0:#,#.00}", mg);
+            skorHesapla();
+            if (sp_stage == 0) perisYap(siparisSkor);
+            else if (sp_stage == 1) masisYap(kazancSkor);
 
             //for (int i = 0; i < aylar.Length; i++)
             //{
@@ -303,39 +444,56 @@ namespace KafePlusPlus2020
 
 
         int lblY = 4;
-        void labelYap(Size s, Point p, string nm, string txt, ContentAlignment ca)
+        void labelYap(Size s, Point p, string nm, string txt, ContentAlignment ca, Color color)
         {
-            Label lbl = new Label();
-            lbl.Font = new Font("Century Gothic", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            lbl.ForeColor = Color.Black;
-            lbl.Size = s;
-            lbl.Location = p;
-            lbl.Name = nm;
-            lbl.Text = txt;
-            lbl.TextAlign = ca;
-            if (txt == "Masayı Aç")
+            if (txt != "Masayı Aç")
             {
-                lbl.ForeColor = Color.DarkBlue;
-                lbl.Cursor = Cursors.Hand;
-                lbl.Click += new EventHandler(prw_Click);
+                Label lbl = new Label();
+                lbl.Font = new Font("Century Gothic", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+                lbl.ForeColor = color;
+                lbl.Size = s;
+                lbl.Location = p;
+                lbl.Name = nm;
+                lbl.Text = txt;
+                lbl.TextAlign = ca;
+                this.panel8.Controls.Add(lbl);
             }
-            this.panel8.Controls.Add(lbl);
+            else
+            {
+                Button btn = new Button();
+                btn.Font = new Font("Century Gothic", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+                btn.ForeColor = color;
+                btn.Size = s;
+                btn.Location = p;
+                btn.Name = nm;
+                btn.FlatStyle = FlatStyle.Flat;
+                btn.FlatAppearance.BorderSize = 0;
+                btn.ImageList = ımageList1;
+                btn.ImageKey = "prwicon.png";
+                btn.Cursor = Cursors.Hand;
+                btn.Click += new EventHandler(prw_Click);
+                this.panel8.Controls.Add(btn);
+            }
         }
 
         public static string MasaNo, Icerik = null, Tarih, Oturum, Not;
 
         private void OrtakMasa_Click(object sender, EventArgs e)
         {
-            page1.Dock = DockStyle.Fill;
-            page2.Dock = DockStyle.Fill;
             page1.BringToFront();
+            page1.Dock = DockStyle.Fill;
+            page1.Visible = true;
+            page2.Dock = DockStyle.Fill;
+            page2.Visible = false;
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            page1.Dock = DockStyle.Fill;
-            page2.Dock = DockStyle.Fill;
             page2.BringToFront();
+            page1.Dock = DockStyle.Fill;
+            page1.Visible = false;
+            page2.Dock = DockStyle.Fill;
+            page2.Visible = true;
         }
 
         private void button4_Click(object sender, EventArgs e)
@@ -358,6 +516,50 @@ namespace KafePlusPlus2020
             AnaMenu a = new AnaMenu(); a.Show();
         }
 
+        private void label8_Click(object sender, EventArgs e)
+        {
+            contextMenuStrip1.Show(GetCursorPosition());
+        }
+        [StructLayout(LayoutKind.Sequential)]
+        public struct PointInter
+        {
+            public int X;
+            public int Y;
+            public static explicit operator Point(PointInter point) => new Point(point.X, point.Y);
+        }
+
+        [DllImport("user32.dll")]
+        public static extern bool GetCursorPos(out PointInter lpPoint);
+
+        // For your convenience
+        public static Point GetCursorPosition()
+        {
+            PointInter lpPoint;
+            GetCursorPos(out lpPoint);
+            return (Point)lpPoint;
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void masaİstatistikleriToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            label8.Text = "Masa İstatistikleri";
+            label9.Text = "En çok kazanan masalarınızı bu listede görebilirsiniz.";
+            masisYap(kazancSkor);
+            sp_stage = 1;
+        }
+
+        private void personelİstatistikleriToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            label8.Text = "Personel İstatistikleri";
+            label9.Text = "Personellerinizin sipariş alma sıklıklarını bu listede görebilirsiniz.";
+            perisYap(siparisSkor);
+            sp_stage = 0;
+        }
+
         private void button2_Click(object sender, EventArgs e)
         {
         }
@@ -366,9 +568,10 @@ namespace KafePlusPlus2020
         {
         }
 
+
         void prw_Click(object sender, EventArgs e)
         {
-            Label l = (Label)sender;
+            Button l = (Button)sender;
             RedisValue rv = bag.HashGet("Rapor", l.Name.Split('_')[1] + " " + l.Name.Split('_')[2]);
             MasaNo = rv.ToString().Split(';')[0];
             Icerik = rv.ToString().Split(';')[1];
@@ -379,11 +582,15 @@ namespace KafePlusPlus2020
             p.ShowDialog();
         }
 
+        List<RaporDB> raporsayfalari = new List<RaporDB>();
+
+
         private void button1_Click(object sender, EventArgs e)
         {
+            panel8.Visible = false;
             toplam = 0;
             rpr.Clear();
-
+            raporsayfalari.Clear();
             DateTime sTarih = dateTimePicker1.Value; int j = 0, i = 0;
             panel8.Controls.Clear(); lblY = 3;
             foreach (var item in rapor)
@@ -412,30 +619,69 @@ namespace KafePlusPlus2020
                     {
                         i++;
                         toplam += item.masaTutar;
-                        string masaNo;
-                        if (item.masaNo.Contains("Ortak Masa"))
-                            masaNo = "Ortak Masa";
-                        else masaNo = item.masaNo;
-                        string id = item.ID.ToString().Replace(" ", "_");
-                        labelYap(new Size(164, 32), new Point(0, lblY), "lbl6_" + id, item.ID.ToString(), ContentAlignment.MiddleLeft);
-                        labelYap(new Size(92, 32), new Point(170, lblY), "lbl3_" + id, masaNo, ContentAlignment.MiddleCenter);
-                        labelYap(new Size(86, 32), new Point(268, lblY), "lbl2_" + id, odeme, ContentAlignment.MiddleCenter);
-                        labelYap(new Size(140, 32), new Point(360, lblY), "lbl4_" + id, item.kapatanIsim, ContentAlignment.MiddleLeft);
-                        labelYap(new Size(136, 32), new Point(506, lblY), "lbl5_" + id, "₺" + String.Format("{0:#,#.00}", item.masaTutar), ContentAlignment.MiddleLeft);
-                        labelYap(new Size(110, 32), new Point(648, lblY), "lbl7_" + id, "Masayı Aç", ContentAlignment.MiddleLeft);
-                        lblY += 39;
-                        Panel cizgi = new Panel();
-                        cizgi.BackColor = System.Drawing.ColorTranslator.FromHtml("#e81123");
-                        cizgi.Location = new Point(0, lblY - 4);
-                        cizgi.Name = "cizgi" + id;
-                        cizgi.Size = new Size(758, 1);
-                        this.panel8.Controls.Add(cizgi);
+                        raporsayfalari.Add(item);
+
                     }
                 }
             }
-            if (i < 1) labelYap(new Size(801, 265), new Point(0, 35), "lbl_error", "Herhangi bir veri bulunmamaktadır.", ContentAlignment.TopCenter);
+            if (i < 1) labelYap(new Size(801, 265), new Point(0, 35), "lbl_error", "Herhangi bir veri bulunmamaktadır.", ContentAlignment.TopCenter, Color.Gray);
+            else listele(rprsyf, raporsayfalari);
+            label6.Text = raporsayfalari.Count + " Sonuç";
+            panel8.Visible = true;
+        }
+        byte rprsyf = 1;
+        private void button2_Click_1(object sender, EventArgs e)
+        {
+            if (rprsyf + 1 <= Math.Ceiling(decimal.Parse(((float)raporsayfalari.Count / 5).ToString())))
+            {
+                rprsyf++;
+                ilan_sayfa.Text = rprsyf.ToString();
+                listele(rprsyf, raporsayfalari);
+            }
+        }
 
-            topKazanc.Text = "Toplam Sonuç : " + rpr.Count + "\nToplam Kazanç : ₺" + toplam;
+        private void button5_Click(object sender, EventArgs e)
+        {
+            if (rprsyf - 1 > 0)
+            {
+                rprsyf--;
+                ilan_sayfa.Text = rprsyf.ToString();
+                listele(rprsyf, raporsayfalari);
+            }
+        }
+        public void listele(byte sayfa, List<RaporDB> rdb)
+        {
+            ilan_sayfaBilgi.Text = "Toplam " + Math.Ceiling(decimal.Parse(((float)raporsayfalari.Count / 5).ToString())) + " sayfa içerisinde "+ sayfa + ". sayfayı görmektesiniz.";
+            panel8.Visible = false;
+            panel8.Controls.Clear(); lblY = 3;
+            for (int i = (sayfa * 5 - 5); i < sayfa * 5 && i < rdb.Count; i++)
+            {
+                var item = rdb[i];
+                string masaNo;
+                string odeme = "Nakit";
+                if (item.odemeTuru == 1) odeme = "Kart";
+                if (item.masaNo.Contains("Ortak Masa"))
+                    masaNo = "Ortak Masa";
+                else masaNo = item.masaNo;
+                string id = item.ID.ToString().Replace(" ", "_");
+                Color c = Color.FromArgb(90, 90, 90);
+                labelYap(new Size(164, 53), new Point(0, lblY), "lbl6_" + id, item.ID.ToString(), ContentAlignment.MiddleLeft, c);
+                labelYap(new Size(100, 26), new Point(170, lblY), "lbl3_" + id, masaNo, ContentAlignment.BottomLeft, c);
+                labelYap(new Size(100, 26), new Point(170, lblY + 27), "lbl33_" + id, (item.oturumSure.Hour > 0) ? item.oturumSure.Hour.ToString() + " saat" : item.oturumSure.Minute.ToString() + " dk", ContentAlignment.TopLeft, Color.Silver);
+                labelYap(new Size(140, 53), new Point(276, lblY), "lbl4_" + id, item.kapatanIsim, ContentAlignment.MiddleLeft, c);
+                labelYap(new Size(136, 26), new Point(422, lblY + 27), "lbl2_" + id, odeme, ContentAlignment.TopLeft, Color.Silver);
+                labelYap(new Size(136, 26), new Point(422, lblY), "lbl5_" + id, "₺" + String.Format("{0:#,#.00}", item.masaTutar), ContentAlignment.BottomLeft, c);
+                labelYap(new Size(53, 53), new Point(558, lblY), "lbl7_" + id, "Masayı Aç", ContentAlignment.MiddleLeft, Color.Red);
+                lblY += 60;
+                Panel cizgi = new Panel();
+                //cizgi.BackColor = System.Drawing.ColorTranslator.FromHtml("#e81123");
+                cizgi.BackColor = Color.Gainsboro;
+                cizgi.Location = new Point(0, lblY - 4);
+                cizgi.Name = "cizgi" + id;
+                cizgi.Size = new Size(758, 1);
+                this.panel8.Controls.Add(cizgi);
+            }
+            panel8.Visible = true;
         }
     }
 }

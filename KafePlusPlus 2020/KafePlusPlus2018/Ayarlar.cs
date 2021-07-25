@@ -791,12 +791,14 @@ namespace KafePlusPlus2019
 
         private void button6_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.SelectedRows.Count > 0)
-            {
+            //if (dataGridView1.SelectedRows.Count > 0)
+            //{
                 string secilen = dataGridView1.Rows[dataGridView1.SelectedRows[0].Index].Cells[0].Value.ToString();
-                bag.HashDelete("Yonetim", bag.HashGet("Yonetim", secilen));
+            MessageBox.Show(secilen);
+            bag.HashDelete("Yonetim", secilen);
+            //bag.HashDelete("Yonetim", bag.HashGet("Yonetim", secilen));
                 kullaniciListe();
-            }
+            //}
         }
 
         private void adisyonButton_Click(object sender, EventArgs e)
