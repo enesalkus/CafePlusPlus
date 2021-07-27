@@ -15,6 +15,7 @@ using System.Windows.Forms;
 using System.Xml;
 using System.Xml.Linq;
 using StackExchange.Redis;
+using System.Drawing.Printing;
 
 namespace KafePlusPlus2019
 {
@@ -25,6 +26,10 @@ namespace KafePlusPlus2019
         IDatabase bag = muxer.GetDatabase(Genel.dbID);
         public Ayarlar() {
             InitializeComponent(); this.Text += Genel.Prefix;
+            GenelAyarlar.Visible = true;
+            KullaniciAyarlari.Visible = false;
+            MasaAyarlari.Visible = false;
+            AdisyonAyarlari.Visible = false;
             GenelAyarlar.Dock = DockStyle.Fill;
             GenelAyarlar.BringToFront();
             if (masaUyariSuresi1.Items.Contains(Kontrol.uyariSuresiKontrol()))
@@ -130,6 +135,7 @@ namespace KafePlusPlus2019
 
         private void Ayarlar_Load(object sender, EventArgs e)
         {
+            surum.Text = "Sürümü : " + bag.StringGet("Surum");
             kafeAdi.Text = Kontrol.kafeIsimCek();
             kafeLogoYol.Text = Kontrol.kafeLogoYolCek();
             try { kafeLogoPrev.Image = Image.FromFile(Kontrol.kafeLogoYolCek()); } catch { }
@@ -273,6 +279,10 @@ namespace KafePlusPlus2019
         private void genelButon_Click(object sender, EventArgs e)
         {
             panel1.Location = genelButon.Location;
+            GenelAyarlar.Visible = true;
+            KullaniciAyarlari.Visible = false;
+            MasaAyarlari.Visible = false;
+            AdisyonAyarlari.Visible = false;
             GenelAyarlar.Dock = DockStyle.Fill;
             GenelAyarlar.BringToFront();
             stage = 0;
@@ -293,6 +303,10 @@ namespace KafePlusPlus2019
         private void kullaniciButon_Click(object sender, EventArgs e)
         {
             panel1.Location = kullaniciButon.Location;
+            KullaniciAyarlari.Visible = true;
+            MasaAyarlari.Visible = false;
+            AdisyonAyarlari.Visible = false;
+            GenelAyarlar.Visible = false;
             KullaniciAyarlari.Dock = DockStyle.Fill;
             KullaniciAyarlari.BringToFront();
             stage = 1; kullaniciListe();
@@ -301,6 +315,10 @@ namespace KafePlusPlus2019
         private void masaButon_Click(object sender, EventArgs e)
         {
             AnaMenu rsmlr = new AnaMenu();
+            MasaAyarlari.Visible = true;
+            AdisyonAyarlari.Visible = false;
+            GenelAyarlar.Visible = false;
+            KullaniciAyarlari.Visible = false;
             yeniMasaSayisi.Value = masaSaydir();
             ortakMasaLbl.Text = ortak.ToString()+"\nOrtak";
             doluMasaLbl.Text = dolu.ToString() + "\nDolu";
@@ -313,11 +331,11 @@ namespace KafePlusPlus2019
             MasaAyarlari.BringToFront();
             stage = 2;
 
-            comboBox2.Items.Clear();
-            comboBox2.Items.Add("Adisyon 1");
-            comboBox2.Items.Add("Adisyon 2");
-            comboBox2.Items.Add("Adisyon 3");
-            comboBox2.SelectedIndex = 0;
+            masaCihaz.Items.Clear();
+            foreach (var item in bag.HashGetAll("Adisyonlar"))
+            {
+                masaCihaz.Items.Add(item.Name);
+            }
 
             uFiyatLbl.Visible = false;
             uFiyatOrn.Visible = false;
@@ -511,7 +529,7 @@ namespace KafePlusPlus2019
                         secilenUrun = ListMenu.FocusedItem.Text;
                         Resimler.secilenResim = t.ToString().Split(';')[1];
                         if (fiyat != "") uFiyat.Text = fiyat;
-                        comboBox2.SelectedIndex = int.Parse(t.ToString().Split(';')[2]);
+                        masaCihaz.SelectedItem = t.ToString().Split(';')[2];
                     }
                 }
                 else {
@@ -520,7 +538,7 @@ namespace KafePlusPlus2019
                     {
                         secilenUrun = ListMenu.FocusedItem.Text;
                         Resimler.secilenResim = t.ToString().Split(';')[0];
-                        comboBox2.SelectedIndex = int.Parse(t.ToString().Split(';')[1]);
+                        masaCihaz.SelectedItem = t.ToString().Split(';')[1];
                     }
                 }
             }
@@ -597,22 +615,22 @@ namespace KafePlusPlus2019
             }
             kIsim.Clear();
             uFiyat.Clear();
-            comboBox2.SelectedIndex = 0;
+            masaCihaz.SelectedIndex = 0;
             secilenUrun = "";
         }
 
         private void kategoriEkle_Click(object sender, EventArgs e)
         {
-            if (kIsim.Text != "" && comboBox2.SelectedIndex > -1)
+            if (kIsim.Text != "" && masaCihaz.SelectedIndex > -1)
             {
                 if (sayfa == "")
                 {
                     if (!bag.HashGet("Kategoriler", kIsim.Text).HasValue)
                     {
                         if (Resimler.secilenResim != "")
-                            bag.HashSet("Kategoriler", kIsim.Text, Resimler.secilenResim + ";" + comboBox2.SelectedIndex);
-                        else bag.HashSet("Kategoriler", kIsim.Text, "0;" + comboBox2.SelectedIndex);
-                        MessageBox.Show("Kategori Eklenmiştir");
+                            bag.HashSet("Kategoriler", kIsim.Text, Resimler.secilenResim + ";" + masaCihaz.SelectedItem.ToString());
+                        else bag.HashSet("Kategoriler", kIsim.Text, "0;" + masaCihaz.SelectedItem.ToString());
+                        MessageBox.Show(kIsim.Text + " adlı kategori sisteminize başarıyla kaydedildi.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                         listele("0");
                     }
                     else MessageBox.Show("Bu kategori adı kullanılıyor. Lütfen farklı bir ad deneyin.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -625,8 +643,8 @@ namespace KafePlusPlus2019
                         try { fiyat = float.Parse(uFiyat.Text); }
                         catch { MessageBox.Show("Fiyat biçimi hatalı girildiği için ürün fiyatı 0₺ olarak belirlendi.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
                         if (Resimler.secilenResim != "")
-                            bag.HashSet("Urunler", kIsim.Text, fiyat + ";" + Resimler.secilenResim + ";" + comboBox2.SelectedIndex + ";" + sayfa);
-                        else bag.HashSet("Urunler", kIsim.Text, fiyat + ";0;" + comboBox2.SelectedIndex + ";" + sayfa);
+                            bag.HashSet("Urunler", kIsim.Text, fiyat + ";" + Resimler.secilenResim + ";" + masaCihaz.SelectedItem.ToString() + ";" + sayfa);
+                        else bag.HashSet("Urunler", kIsim.Text, fiyat + ";0;" + masaCihaz.SelectedItem.ToString() + ";" + sayfa);
                         MessageBox.Show(kIsim.Text + " isimli ürün sisteminize başarıyla kaydedildi.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                         listele(sayfa);
                     }
@@ -692,7 +710,7 @@ namespace KafePlusPlus2019
                                     bag.HashSet("Urunler", item.Name, item.Value.ToString().Replace(urunKat, kIsim.Text));
                             }
                             bag.HashDelete("Kategoriler", secilenUrun);
-                            bag.HashSet("Kategoriler", kIsim.Text, resim_id + ";" + comboBox2.SelectedIndex);
+                            bag.HashSet("Kategoriler", kIsim.Text, resim_id + ";" + masaCihaz.SelectedItem.ToString());
                             MessageBox.Show(secilenUrun + " isimli kategori " + kIsim.Text + " olarak başarıyla güncellendi.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                             listele("0");
                         }
@@ -700,7 +718,7 @@ namespace KafePlusPlus2019
                     }
                     else if (bag.HashGet("Kategoriler", secilenUrun).HasValue)
                     {
-                        bag.HashSet("Kategoriler", secilenUrun, resim_id + ";" + comboBox2.SelectedIndex);
+                        bag.HashSet("Kategoriler", secilenUrun, resim_id + ";" + masaCihaz.SelectedItem.ToString());
                         MessageBox.Show(secilenUrun + " isimli kategori başarıyla güncellendi.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                         listele("0");
                     }
@@ -718,7 +736,7 @@ namespace KafePlusPlus2019
                             try { fiyat = float.Parse(uFiyat.Text); }
                             catch { MessageBox.Show("Fiyat biçimi hatalı girildiği için ürün fiyatı 0₺ olarak belirlendi.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
                             bag.HashDelete("Urunler", secilenUrun);
-                            bag.HashSet("Urunler", kIsim.Text, fiyat + ";" + resim_id + ";" + comboBox2.SelectedIndex + ";" + sayfa);
+                            bag.HashSet("Urunler", kIsim.Text, fiyat + ";" + resim_id + ";" + masaCihaz.SelectedItem.ToString() + ";" + sayfa);
                             MessageBox.Show(secilenUrun + " isimli ürün " + kIsim.Text + " olarak başarıyla güncellendi.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                             listele(sayfa);
                         }
@@ -729,7 +747,7 @@ namespace KafePlusPlus2019
                         float fiyat = 0;
                         try { fiyat = float.Parse(uFiyat.Text); }
                         catch { MessageBox.Show("Fiyat biçimi hatalı girildiği için ürün fiyatı 0₺ olarak belirlendi.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
-                        bag.HashSet("Urunler", secilenUrun, fiyat + ";" + resim_id + ";" + comboBox2.SelectedIndex + ";" + sayfa);
+                        bag.HashSet("Urunler", secilenUrun, fiyat + ";" + resim_id + ";" + masaCihaz.SelectedItem.ToString() + ";" + sayfa);
                         MessageBox.Show(secilenUrun + " isimli ürün başarıyla güncellendi.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                         listele(sayfa);
                     }
@@ -748,12 +766,13 @@ namespace KafePlusPlus2019
                 {
                     sayfa = ListMenu.FocusedItem.Text;
                     listele(sayfa);
-                    comboBox2.Items.Clear();
-                    comboBox2.Items.Add("Varsayılan");
-                    comboBox2.Items.Add("Adisyon 1");
-                    comboBox2.Items.Add("Adisyon 2");
-                    comboBox2.Items.Add("Adisyon 3");
-                    comboBox2.SelectedIndex = 0;
+                    masaCihaz.Items.Clear();
+                    masaCihaz.Items.Add("Varsayılan");
+                    foreach (var item in bag.HashGetAll("Adisyonlar"))
+                    {
+                        masaCihaz.Items.Add(item.Name);
+                    }
+                    masaCihaz.SelectedIndex = 0;
                     uFiyatLbl.Visible = true;
                     uFiyatOrn.Visible = true;
                     uFiyat.Visible = true;
@@ -768,11 +787,12 @@ namespace KafePlusPlus2019
             else
             {
                 listele("0");
-                comboBox2.Items.Clear();
-                comboBox2.Items.Add("Adisyon 1");
-                comboBox2.Items.Add("Adisyon 2");
-                comboBox2.Items.Add("Adisyon 3");
-                comboBox2.SelectedIndex = 0;
+                masaCihaz.Items.Clear();
+                foreach (var item in bag.HashGetAll("Adisyonlar"))
+                {
+                    masaCihaz.Items.Add(item.Name);
+                }
+                masaCihaz.SelectedIndex = 0;
                 uFiyatLbl.Visible = false;
                 uFiyatOrn.Visible = false;
                 uFiyat.Visible = false;
@@ -791,22 +811,71 @@ namespace KafePlusPlus2019
 
         private void button6_Click(object sender, EventArgs e)
         {
-            //if (dataGridView1.SelectedRows.Count > 0)
-            //{
+            if (dataGridView1.SelectedCells.Count > 0)
+            {
                 string secilen = dataGridView1.Rows[dataGridView1.SelectedRows[0].Index].Cells[0].Value.ToString();
-            MessageBox.Show(secilen);
-            bag.HashDelete("Yonetim", secilen);
-            //bag.HashDelete("Yonetim", bag.HashGet("Yonetim", secilen));
+                bag.HashDelete("Yonetim", secilen);
+                MessageBox.Show(secilen + " numaralı kullanıcı başarıyla silinmiştir!", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 kullaniciListe();
-            //}
+            }
         }
 
         private void adisyonButton_Click(object sender, EventArgs e)
         {
             panel1.Location = adisyonButton.Location;
+            AdisyonAyarlari.Visible = true;
+            GenelAyarlar.Visible = false;
+            KullaniciAyarlari.Visible = false;
+            MasaAyarlari.Visible = false;
             AdisyonAyarlari.Dock = DockStyle.Fill;
             AdisyonAyarlari.BringToFront();
-            stage = 3;
+            stage = 3; adisyonListe();
+            adisyonCihazlari.Items.Clear();
+            foreach (string yazici in PrinterSettings.InstalledPrinters)
+            {
+                adisyonCihazlari.Items.Add(yazici);
+            }
+        }
+
+
+        void adisyonListe()
+        {
+            dataGridView2.Rows.Clear();
+            foreach (var item in bag.HashGetAll("Adisyonlar"))
+            {
+                var index = this.dataGridView2.Rows.Add();
+                dataGridView2.Rows[index].Cells[0].Value = item.Name;
+                dataGridView2.Rows[index].Cells[1].Value = item.Value;
+            }
+            dataGridView2.Rows[0].Selected = false;
+        }
+
+        private void adisyonKaydet_Click(object sender, EventArgs e)
+        {
+            if (adisyonTanim.Text != "" && adisyonCihazlari.SelectedIndex > -1)
+            {
+                if (!bag.HashGet("Adisyonlar", adisyonTanim.Text).HasValue)
+                {
+                    bag.HashSet("Adisyonlar", adisyonTanim.Text, adisyonCihazlari.SelectedItem.ToString());
+                    MessageBox.Show("Tanımlama işlemi başarıyla tamamlandı!", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    adisyonListe();
+                    adisyonTanim.Clear();
+                    adisyonCihazlari.SelectedIndex = -1;
+                }
+                else MessageBox.Show("Lütfen daha önce kaydetmediğiniz bir tanım giriniz.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            else MessageBox.Show("Lütfen tüm alanları doldurun.", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void adisyonSil_Click(object sender, EventArgs e)
+        {
+            if (dataGridView2.SelectedCells.Count > 0)
+            {
+                string secilen = dataGridView2.Rows[dataGridView2.SelectedRows[0].Index].Cells[0].Value.ToString();
+                bag.HashDelete("Adisyonlar", secilen);
+                MessageBox.Show(secilen + " isimli tanımlama başarıyla silinmiştir!", this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                adisyonListe();
+            }
         }
 
         private void urunTasi_Click(object sender, EventArgs e)

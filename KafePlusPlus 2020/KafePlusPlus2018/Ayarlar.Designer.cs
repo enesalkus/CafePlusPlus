@@ -33,6 +33,9 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.SolPanel = new System.Windows.Forms.Panel();
             this.ekranKlavyesiKapat = new System.Windows.Forms.Button();
             this.ekranKlavyesiAc = new System.Windows.Forms.Button();
@@ -49,11 +52,8 @@
             this.sifresizMasaCheck = new System.Windows.Forms.PictureBox();
             this.urunIkonlari = new System.Windows.Forms.Label();
             this.urunIkonlariCheck = new System.Windows.Forms.PictureBox();
-            this.comboBox3 = new System.Windows.Forms.ComboBox();
             this.masaUyariSuresi1 = new System.Windows.Forms.ComboBox();
             this.bs = new System.Windows.Forms.PictureBox();
-            this.label16 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
             this.masaUyariSuresi = new System.Windows.Forms.Label();
             this.sure = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
@@ -112,7 +112,7 @@
             this.MasaAyarlari = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
+            this.masaCihaz = new System.Windows.Forms.ComboBox();
             this.iconSec = new System.Windows.Forms.LinkLabel();
             this.iconEkle = new System.Windows.Forms.LinkLabel();
             this.kIcon = new System.Windows.Forms.PictureBox();
@@ -150,6 +150,16 @@
             this.panel8 = new System.Windows.Forms.Panel();
             this.label18 = new System.Windows.Forms.Label();
             this.label20 = new System.Windows.Forms.Label();
+            this.adisyonTanim = new System.Windows.Forms.TextBox();
+            this.label17 = new System.Windows.Forms.Label();
+            this.label21 = new System.Windows.Forms.Label();
+            this.dataGridView2 = new System.Windows.Forms.DataGridView();
+            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.adisyonKaydet = new System.Windows.Forms.Button();
+            this.adisyonCihazlari = new System.Windows.Forms.ComboBox();
+            this.adisyonSil = new System.Windows.Forms.Button();
+            this.surum = new System.Windows.Forms.Label();
             this.SolPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.GenelAyarlar.SuspendLayout();
@@ -179,12 +189,14 @@
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ortakMasa)).BeginInit();
             this.AdisyonAyarlari.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.SuspendLayout();
             // 
             // SolPanel
             // 
             this.SolPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(31)))), ((int)(((byte)(31)))));
             this.SolPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.SolPanel.Controls.Add(this.surum);
             this.SolPanel.Controls.Add(this.ekranKlavyesiKapat);
             this.SolPanel.Controls.Add(this.ekranKlavyesiAc);
             this.SolPanel.Controls.Add(this.pictureBox2);
@@ -215,7 +227,7 @@
             this.ekranKlavyesiKapat.Location = new System.Drawing.Point(105, 461);
             this.ekranKlavyesiKapat.Name = "ekranKlavyesiKapat";
             this.ekranKlavyesiKapat.Size = new System.Drawing.Size(90, 43);
-            this.ekranKlavyesiKapat.TabIndex = 15;
+            this.ekranKlavyesiKapat.TabIndex = 6;
             this.ekranKlavyesiKapat.Tag = "Kapat";
             this.ekranKlavyesiKapat.Text = "  Kapat";
             this.ekranKlavyesiKapat.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -235,7 +247,7 @@
             this.ekranKlavyesiAc.Location = new System.Drawing.Point(7, 461);
             this.ekranKlavyesiAc.Name = "ekranKlavyesiAc";
             this.ekranKlavyesiAc.Size = new System.Drawing.Size(90, 43);
-            this.ekranKlavyesiAc.TabIndex = 16;
+            this.ekranKlavyesiAc.TabIndex = 5;
             this.ekranKlavyesiAc.Tag = "Ac";
             this.ekranKlavyesiAc.Text = "   Aç\r\n";
             this.ekranKlavyesiAc.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -276,7 +288,7 @@
             this.adisyonButton.Location = new System.Drawing.Point(1, 234);
             this.adisyonButton.Name = "adisyonButton";
             this.adisyonButton.Size = new System.Drawing.Size(201, 40);
-            this.adisyonButton.TabIndex = 1;
+            this.adisyonButton.TabIndex = 4;
             this.adisyonButton.Text = " Adisyon Ayarları";
             this.adisyonButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.adisyonButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -295,7 +307,7 @@
             this.masaButon.Location = new System.Drawing.Point(1, 177);
             this.masaButon.Name = "masaButon";
             this.masaButon.Size = new System.Drawing.Size(201, 40);
-            this.masaButon.TabIndex = 1;
+            this.masaButon.TabIndex = 3;
             this.masaButon.Text = " Masa Ayarları";
             this.masaButon.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.masaButon.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -314,7 +326,7 @@
             this.kullaniciButon.Location = new System.Drawing.Point(1, 120);
             this.kullaniciButon.Name = "kullaniciButon";
             this.kullaniciButon.Size = new System.Drawing.Size(201, 40);
-            this.kullaniciButon.TabIndex = 1;
+            this.kullaniciButon.TabIndex = 2;
             this.kullaniciButon.Text = " Kullanıcı Ayarları";
             this.kullaniciButon.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.kullaniciButon.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -350,11 +362,8 @@
             this.GenelAyarlar.Controls.Add(this.sifresizMasaCheck);
             this.GenelAyarlar.Controls.Add(this.urunIkonlari);
             this.GenelAyarlar.Controls.Add(this.urunIkonlariCheck);
-            this.GenelAyarlar.Controls.Add(this.comboBox3);
             this.GenelAyarlar.Controls.Add(this.masaUyariSuresi1);
             this.GenelAyarlar.Controls.Add(this.bs);
-            this.GenelAyarlar.Controls.Add(this.label16);
-            this.GenelAyarlar.Controls.Add(this.label12);
             this.GenelAyarlar.Controls.Add(this.masaUyariSuresi);
             this.GenelAyarlar.Controls.Add(this.sure);
             this.GenelAyarlar.Controls.Add(this.label8);
@@ -458,33 +467,6 @@
             this.urunIkonlariCheck.Tag = "On";
             this.urunIkonlariCheck.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
-            // comboBox3
-            // 
-            this.comboBox3.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.comboBox3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBox3.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.comboBox3.ForeColor = System.Drawing.Color.Black;
-            this.comboBox3.FormattingEnabled = true;
-            this.comboBox3.Items.AddRange(new object[] {
-            "Kapalı",
-            "10 dakika",
-            "15 dakika",
-            "20 dakika",
-            "25 dakika",
-            "30 dakika",
-            "35 dakika",
-            "40 dakika",
-            "45 dakika",
-            "50 dakika",
-            "55 dakika",
-            "60 dakika",
-            "120 dakika"});
-            this.comboBox3.Location = new System.Drawing.Point(329, 498);
-            this.comboBox3.Name = "comboBox3";
-            this.comboBox3.Size = new System.Drawing.Size(121, 25);
-            this.comboBox3.TabIndex = 21;
-            this.comboBox3.SelectedIndexChanged += new System.EventHandler(this.masaUyariSuresi1_SelectedIndexChanged);
-            // 
             // masaUyariSuresi1
             // 
             this.masaUyariSuresi1.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -519,27 +501,6 @@
             this.bs.Size = new System.Drawing.Size(100, 50);
             this.bs.TabIndex = 20;
             this.bs.TabStop = false;
-            // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.ForeColor = System.Drawing.Color.White;
-            this.label16.Location = new System.Drawing.Point(276, 475);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(147, 17);
-            this.label16.TabIndex = 19;
-            this.label16.Text = "Müşteri Oturum Süresi:";
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.label12.ForeColor = System.Drawing.Color.White;
-            this.label12.Location = new System.Drawing.Point(285, 501);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(38, 17);
-            this.label12.TabIndex = 15;
-            this.label12.Text = "Süre:";
             // 
             // masaUyariSuresi
             // 
@@ -976,7 +937,7 @@
             this.dataGridView1.RowTemplate.Height = 30;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView1.Size = new System.Drawing.Size(561, 296);
-            this.dataGridView1.TabIndex = 11;
+            this.dataGridView1.TabIndex = 6;
             // 
             // sifre
             // 
@@ -1008,7 +969,7 @@
             this.button6.Location = new System.Drawing.Point(429, 357);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(160, 30);
-            this.button6.TabIndex = 10;
+            this.button6.TabIndex = 7;
             this.button6.Text = "Seçilen Kullanıcıyı Sil";
             this.button6.UseVisualStyleBackColor = true;
             this.button6.Click += new System.EventHandler(this.button6_Click);
@@ -1022,7 +983,7 @@
             this.kEkle_Kaydet.Location = new System.Drawing.Point(28, 271);
             this.kEkle_Kaydet.Name = "kEkle_Kaydet";
             this.kEkle_Kaydet.Size = new System.Drawing.Size(75, 30);
-            this.kEkle_Kaydet.TabIndex = 10;
+            this.kEkle_Kaydet.TabIndex = 5;
             this.kEkle_Kaydet.Text = "Kaydet";
             this.kEkle_Kaydet.UseVisualStyleBackColor = true;
             this.kEkle_Kaydet.Click += new System.EventHandler(this.kEkle_Kaydet_Click);
@@ -1082,7 +1043,7 @@
             this.kEkle_Personel.Location = new System.Drawing.Point(214, 204);
             this.kEkle_Personel.Name = "kEkle_Personel";
             this.kEkle_Personel.Size = new System.Drawing.Size(79, 21);
-            this.kEkle_Personel.TabIndex = 8;
+            this.kEkle_Personel.TabIndex = 4;
             this.kEkle_Personel.TabStop = true;
             this.kEkle_Personel.Text = "Personel";
             this.kEkle_Personel.UseVisualStyleBackColor = true;
@@ -1093,7 +1054,7 @@
             this.kEkle_Sef.Location = new System.Drawing.Point(167, 204);
             this.kEkle_Sef.Name = "kEkle_Sef";
             this.kEkle_Sef.Size = new System.Drawing.Size(44, 21);
-            this.kEkle_Sef.TabIndex = 8;
+            this.kEkle_Sef.TabIndex = 3;
             this.kEkle_Sef.Text = "Şef";
             this.kEkle_Sef.UseVisualStyleBackColor = true;
             // 
@@ -1103,7 +1064,7 @@
             this.kEkle_Yonetici.Location = new System.Drawing.Point(84, 204);
             this.kEkle_Yonetici.Name = "kEkle_Yonetici";
             this.kEkle_Yonetici.Size = new System.Drawing.Size(77, 21);
-            this.kEkle_Yonetici.TabIndex = 8;
+            this.kEkle_Yonetici.TabIndex = 2;
             this.kEkle_Yonetici.Text = "Yönetici";
             this.kEkle_Yonetici.UseVisualStyleBackColor = true;
             // 
@@ -1130,7 +1091,7 @@
             this.kEkle_Soyad1.MaxLength = 22;
             this.kEkle_Soyad1.Name = "kEkle_Soyad1";
             this.kEkle_Soyad1.Size = new System.Drawing.Size(162, 23);
-            this.kEkle_Soyad1.TabIndex = 7;
+            this.kEkle_Soyad1.TabIndex = 1;
             // 
             // kEkle_Ad1
             // 
@@ -1141,7 +1102,7 @@
             this.kEkle_Ad1.MaxLength = 22;
             this.kEkle_Ad1.Name = "kEkle_Ad1";
             this.kEkle_Ad1.Size = new System.Drawing.Size(162, 23);
-            this.kEkle_Ad1.TabIndex = 7;
+            this.kEkle_Ad1.TabIndex = 0;
             // 
             // kEkle_Sifre
             // 
@@ -1235,10 +1196,11 @@
             this.MasaAyarlari.Controls.Add(this.panel2);
             this.MasaAyarlari.Controls.Add(this.label13);
             this.MasaAyarlari.Controls.Add(this.label14);
+            this.MasaAyarlari.Dock = System.Windows.Forms.DockStyle.Fill;
             this.MasaAyarlari.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
-            this.MasaAyarlari.Location = new System.Drawing.Point(521, 329);
+            this.MasaAyarlari.Location = new System.Drawing.Point(204, 0);
             this.MasaAyarlari.Name = "MasaAyarlari";
-            this.MasaAyarlari.Size = new System.Drawing.Size(308, 184);
+            this.MasaAyarlari.Size = new System.Drawing.Size(625, 513);
             this.MasaAyarlari.TabIndex = 5;
             // 
             // panel5
@@ -1246,12 +1208,12 @@
             this.panel5.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel5.Location = new System.Drawing.Point(0, 637);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(593, 51);
+            this.panel5.Size = new System.Drawing.Size(608, 51);
             this.panel5.TabIndex = 30;
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.comboBox2);
+            this.groupBox1.Controls.Add(this.masaCihaz);
             this.groupBox1.Controls.Add(this.iconSec);
             this.groupBox1.Controls.Add(this.iconEkle);
             this.groupBox1.Controls.Add(this.kIcon);
@@ -1275,16 +1237,16 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Kategori";
             // 
-            // comboBox2
+            // masaCihaz
             // 
-            this.comboBox2.BackColor = System.Drawing.SystemColors.Window;
-            this.comboBox2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBox2.Font = new System.Drawing.Font("Century Gothic", 9.75F);
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(436, 26);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(121, 25);
-            this.comboBox2.TabIndex = 30;
+            this.masaCihaz.BackColor = System.Drawing.SystemColors.Window;
+            this.masaCihaz.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.masaCihaz.Font = new System.Drawing.Font("Century Gothic", 9.75F);
+            this.masaCihaz.FormattingEnabled = true;
+            this.masaCihaz.Location = new System.Drawing.Point(436, 26);
+            this.masaCihaz.Name = "masaCihaz";
+            this.masaCihaz.Size = new System.Drawing.Size(121, 25);
+            this.masaCihaz.TabIndex = 30;
             // 
             // iconSec
             // 
@@ -1679,6 +1641,13 @@
             // 
             this.AdisyonAyarlari.AutoScroll = true;
             this.AdisyonAyarlari.BackColor = System.Drawing.Color.Black;
+            this.AdisyonAyarlari.Controls.Add(this.adisyonSil);
+            this.AdisyonAyarlari.Controls.Add(this.adisyonCihazlari);
+            this.AdisyonAyarlari.Controls.Add(this.adisyonKaydet);
+            this.AdisyonAyarlari.Controls.Add(this.dataGridView2);
+            this.AdisyonAyarlari.Controls.Add(this.adisyonTanim);
+            this.AdisyonAyarlari.Controls.Add(this.label17);
+            this.AdisyonAyarlari.Controls.Add(this.label21);
             this.AdisyonAyarlari.Controls.Add(this.panel8);
             this.AdisyonAyarlari.Controls.Add(this.label18);
             this.AdisyonAyarlari.Controls.Add(this.label20);
@@ -1692,9 +1661,9 @@
             // panel8
             // 
             this.panel8.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel8.Location = new System.Drawing.Point(0, 174);
+            this.panel8.Location = new System.Drawing.Point(0, 449);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(388, 22);
+            this.panel8.Size = new System.Drawing.Size(589, 22);
             this.panel8.TabIndex = 12;
             // 
             // label18
@@ -1704,9 +1673,9 @@
             this.label18.ForeColor = System.Drawing.Color.White;
             this.label18.Location = new System.Drawing.Point(24, 93);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(364, 20);
+            this.label18.Size = new System.Drawing.Size(451, 20);
             this.label18.TabIndex = 2;
-            this.label18.Text = "Ürünlerinizin adisyon cihazı bağlantılarını belirleyin";
+            this.label18.Text = "Tanımlama yaparak ürünlerinize atayacağınız cihazları tanıyın.";
             // 
             // label20
             // 
@@ -1719,6 +1688,149 @@
             this.label20.TabIndex = 2;
             this.label20.Text = "Adisyon Ayarları";
             // 
+            // adisyonTanim
+            // 
+            this.adisyonTanim.BackColor = System.Drawing.Color.Black;
+            this.adisyonTanim.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.adisyonTanim.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
+            this.adisyonTanim.Location = new System.Drawing.Point(112, 138);
+            this.adisyonTanim.MaxLength = 22;
+            this.adisyonTanim.Name = "adisyonTanim";
+            this.adisyonTanim.Size = new System.Drawing.Size(145, 23);
+            this.adisyonTanim.TabIndex = 0;
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label17.ForeColor = System.Drawing.Color.White;
+            this.label17.Location = new System.Drawing.Point(28, 178);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(77, 17);
+            this.label17.TabIndex = 14;
+            this.label17.Text = "Cihaz İsim:";
+            // 
+            // label21
+            // 
+            this.label21.AutoSize = true;
+            this.label21.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.label21.ForeColor = System.Drawing.Color.White;
+            this.label21.Location = new System.Drawing.Point(55, 144);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(50, 17);
+            this.label21.TabIndex = 15;
+            this.label21.Text = "Tanım:";
+            // 
+            // dataGridView2
+            // 
+            this.dataGridView2.AllowUserToAddRows = false;
+            this.dataGridView2.AllowUserToDeleteRows = false;
+            this.dataGridView2.AllowUserToResizeColumns = false;
+            this.dataGridView2.AllowUserToResizeRows = false;
+            this.dataGridView2.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridView2.BackgroundColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView2.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            this.dataGridView2.ColumnHeadersHeight = 35;
+            this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dataGridView2.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataGridViewTextBoxColumn1,
+            this.dataGridViewTextBoxColumn2});
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridView2.DefaultCellStyle = dataGridViewCellStyle5;
+            this.dataGridView2.Location = new System.Drawing.Point(28, 248);
+            this.dataGridView2.MultiSelect = false;
+            this.dataGridView2.Name = "dataGridView2";
+            this.dataGridView2.ReadOnly = true;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.LightCoral;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView2.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            this.dataGridView2.RowHeadersVisible = false;
+            this.dataGridView2.RowHeadersWidth = 5;
+            this.dataGridView2.RowTemplate.Height = 30;
+            this.dataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dataGridView2.Size = new System.Drawing.Size(561, 201);
+            this.dataGridView2.TabIndex = 4;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            this.dataGridViewTextBoxColumn1.HeaderText = "Tanım";
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            this.dataGridViewTextBoxColumn1.ReadOnly = true;
+            this.dataGridViewTextBoxColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            this.dataGridViewTextBoxColumn2.HeaderText = "Cihaz İsim";
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            this.dataGridViewTextBoxColumn2.ReadOnly = true;
+            this.dataGridViewTextBoxColumn2.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            // 
+            // adisyonKaydet
+            // 
+            this.adisyonKaydet.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.adisyonKaydet.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.adisyonKaydet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.adisyonKaydet.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.adisyonKaydet.Location = new System.Drawing.Point(273, 168);
+            this.adisyonKaydet.Name = "adisyonKaydet";
+            this.adisyonKaydet.Size = new System.Drawing.Size(75, 30);
+            this.adisyonKaydet.TabIndex = 3;
+            this.adisyonKaydet.Text = "Kaydet";
+            this.adisyonKaydet.UseVisualStyleBackColor = true;
+            this.adisyonKaydet.Click += new System.EventHandler(this.adisyonKaydet_Click);
+            // 
+            // adisyonCihazlari
+            // 
+            this.adisyonCihazlari.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.adisyonCihazlari.FormattingEnabled = true;
+            this.adisyonCihazlari.Location = new System.Drawing.Point(112, 172);
+            this.adisyonCihazlari.Name = "adisyonCihazlari";
+            this.adisyonCihazlari.Size = new System.Drawing.Size(145, 25);
+            this.adisyonCihazlari.TabIndex = 1;
+            // 
+            // adisyonSil
+            // 
+            this.adisyonSil.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.adisyonSil.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
+            this.adisyonSil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.adisyonSil.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.adisyonSil.Location = new System.Drawing.Point(429, 212);
+            this.adisyonSil.Name = "adisyonSil";
+            this.adisyonSil.Size = new System.Drawing.Size(160, 30);
+            this.adisyonSil.TabIndex = 5;
+            this.adisyonSil.Text = "Seçilen Tanımı Sil";
+            this.adisyonSil.UseVisualStyleBackColor = true;
+            this.adisyonSil.Click += new System.EventHandler(this.adisyonSil_Click);
+            // 
+            // surum
+            // 
+            this.surum.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.surum.ForeColor = System.Drawing.Color.Gray;
+            this.surum.Location = new System.Drawing.Point(7, 424);
+            this.surum.Name = "surum";
+            this.surum.Size = new System.Drawing.Size(188, 27);
+            this.surum.TabIndex = 25;
+            this.surum.Text = "Sürümü : 000000_cpp";
+            this.surum.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // Ayarlar
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1727,8 +1839,8 @@
             this.ClientSize = new System.Drawing.Size(829, 513);
             this.Controls.Add(this.MasaAyarlari);
             this.Controls.Add(this.GenelAyarlar);
-            this.Controls.Add(this.AdisyonAyarlari);
             this.Controls.Add(this.KullaniciAyarlari);
+            this.Controls.Add(this.AdisyonAyarlari);
             this.Controls.Add(this.SolPanel);
             this.ForeColor = System.Drawing.Color.White;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -1774,6 +1886,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.ortakMasa)).EndInit();
             this.AdisyonAyarlari.ResumeLayout(false);
             this.AdisyonAyarlari.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1890,12 +2003,19 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn sifre;
         private System.Windows.Forms.DataGridViewTextBoxColumn adsoyad;
         private System.Windows.Forms.DataGridViewTextBoxColumn yetki;
-        private System.Windows.Forms.ComboBox comboBox2;
+        private System.Windows.Forms.ComboBox masaCihaz;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.ComboBox comboBox3;
-        private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.Label label12;
         private System.Windows.Forms.ContextMenuStrip sagTikMenu;
         private System.Windows.Forms.ToolStripMenuItem urunTasi;
+        private System.Windows.Forms.DataGridView dataGridView2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private System.Windows.Forms.TextBox adisyonTanim;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.Label label21;
+        private System.Windows.Forms.ComboBox adisyonCihazlari;
+        private System.Windows.Forms.Button adisyonKaydet;
+        private System.Windows.Forms.Button adisyonSil;
+        private System.Windows.Forms.Label surum;
     }
 }

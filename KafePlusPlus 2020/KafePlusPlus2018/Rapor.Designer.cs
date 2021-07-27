@@ -523,7 +523,7 @@ namespace KafePlusPlus2020
             this.dateTimePicker2.Name = "dateTimePicker2";
             this.dateTimePicker2.Size = new System.Drawing.Size(202, 24);
             this.dateTimePicker2.TabIndex = 6;
-            this.dateTimePicker2.Value = new System.DateTime(2021, 6, 18, 0, 0, 0, 0);
+            this.dateTimePicker2.Value = new System.DateTime(2021, 7, 1, 0, 0, 0, 0);
             // 
             // button1
             // 
@@ -572,7 +572,7 @@ namespace KafePlusPlus2020
             this.ilan_sayfa.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.ilan_sayfa.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.ilan_sayfa.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(20)))), ((int)(((byte)(59)))));
-            this.ilan_sayfa.Location = new System.Drawing.Point(375, 476);
+            this.ilan_sayfa.Location = new System.Drawing.Point(379, 476);
             this.ilan_sayfa.MaxLength = 3;
             this.ilan_sayfa.Name = "ilan_sayfa";
             this.ilan_sayfa.ReadOnly = true;
@@ -602,7 +602,7 @@ namespace KafePlusPlus2020
             this.ilan_sayfaGeri.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ilan_sayfaGeri.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.ilan_sayfaGeri.ForeColor = System.Drawing.Color.Black;
-            this.ilan_sayfaGeri.Location = new System.Drawing.Point(329, 468);
+            this.ilan_sayfaGeri.Location = new System.Drawing.Point(333, 468);
             this.ilan_sayfaGeri.Name = "ilan_sayfaGeri";
             this.ilan_sayfaGeri.Size = new System.Drawing.Size(40, 40);
             this.ilan_sayfaGeri.TabIndex = 12;
@@ -618,7 +618,7 @@ namespace KafePlusPlus2020
             this.ilan_sayfaIleri.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ilan_sayfaIleri.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.ilan_sayfaIleri.ForeColor = System.Drawing.Color.Black;
-            this.ilan_sayfaIleri.Location = new System.Drawing.Point(426, 468);
+            this.ilan_sayfaIleri.Location = new System.Drawing.Point(430, 468);
             this.ilan_sayfaIleri.Name = "ilan_sayfaIleri";
             this.ilan_sayfaIleri.Size = new System.Drawing.Size(40, 40);
             this.ilan_sayfaIleri.TabIndex = 13;

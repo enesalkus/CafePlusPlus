@@ -274,6 +274,7 @@ namespace KafePlusPlus2020
             page2.Dock = DockStyle.Fill;
             page1.BringToFront();
             dateTimePicker1.Value = DateTime.Now;
+            dateTimePicker2.Value = DateTime.Now;
             chart2.Series.Clear();
             this.chart2.Series.Add(chartOlustur("grafik"));
             skorHesapla();
@@ -369,11 +370,19 @@ namespace KafePlusPlus2020
             {
                 for (int i = 1; i < 13; i++)
                 {
-                    foreach (var item in ayHesapla(dateTimePicker1.Value.Year.ToString()))
+                    Dictionary<byte, double> itemler = ayHesapla(dateTimePicker1.Value.Year.ToString());
+                    foreach (var item in itemler)
                     {
                         if (item.Key == i)
                         {
-                            chart2.Series["grafik"].Points.AddXY(aylar[item.Key - 1] + "\n" + dateTimePicker1.Value.Year.ToString(), item.Value);
+                            if (itemler.Count < 7)
+                                chart2.Series["grafik"].Points.AddXY(aylar[item.Key - 1] + "\n" + dateTimePicker1.Value.Year.ToString(), item.Value);
+                            else if (itemler.Count < 10)
+                                chart2.Series["grafik"].Points.AddXY(aylar[item.Key - 1].Substring(0, 3) + "\n" + dateTimePicker1.Value.Year.ToString(), item.Value);
+                            else if (itemler.Count < 12)
+                                chart2.Series["grafik"].Points.AddXY(aylar[item.Key - 1].Substring(0, 3) + "\n" + dateTimePicker1.Value.Year.ToString().Substring(2), item.Value);
+                            else
+                                chart2.Series["grafik"].Points.AddXY(aylar[item.Key - 1].Substring(0, 2) + "\n" + dateTimePicker1.Value.Year.ToString().Substring(2), item.Value);
                             mg += item.Value;
                         }
                     }
@@ -388,11 +397,16 @@ namespace KafePlusPlus2020
             {
                 for (int i = 1; i < 32; i++)
                 {
-                    foreach (var item in gunHesapla(dateTimePicker1.Value.Year.ToString(), dateTimePicker1.Value.Month.ToString()))
+                    Dictionary<byte, double> itemler = gunHesapla(dateTimePicker1.Value.Year.ToString(), dateTimePicker1.Value.Month.ToString());
+                    foreach (var item in itemler)
                     {
                         if (item.Key == i)
                         {
-                            chart2.Series["grafik"].Points.AddXY(item.Key + "\n" + aylar[int.Parse(dateTimePicker1.Value.Month.ToString()) - 1], item.Value);
+                            if (itemler.Count < 7)
+                                chart2.Series["grafik"].Points.AddXY(item.Key + "\n" + aylar[int.Parse(dateTimePicker1.Value.Month.ToString()) - 1], item.Value);
+                            else if (itemler.Count < 13)
+                                chart2.Series["grafik"].Points.AddXY(item.Key + "\n" + aylar[int.Parse(dateTimePicker1.Value.Month.ToString()) - 1].Substring(0, 3), item.Value);
+                            else chart2.Series["grafik"].Points.AddXY(item.Key + "\n" + aylar[int.Parse(dateTimePicker1.Value.Month.ToString()) - 1].Substring(0, 1), item.Value);
                             mg += item.Value;
                         }
                     }
@@ -494,6 +508,7 @@ namespace KafePlusPlus2020
             page1.Visible = false;
             page2.Dock = DockStyle.Fill;
             page2.Visible = true;
+            button1_Click(button1, new EventArgs());
         }
 
         private void button4_Click(object sender, EventArgs e)
@@ -591,6 +606,8 @@ namespace KafePlusPlus2020
             toplam = 0;
             rpr.Clear();
             raporsayfalari.Clear();
+            rprsyf = 1;
+            ilan_sayfa.Text = rprsyf.ToString();
             DateTime sTarih = dateTimePicker1.Value; int j = 0, i = 0;
             panel8.Controls.Clear(); lblY = 3;
             foreach (var item in rapor)
@@ -624,7 +641,11 @@ namespace KafePlusPlus2020
                     }
                 }
             }
-            if (i < 1) labelYap(new Size(801, 265), new Point(0, 35), "lbl_error", "Herhangi bir veri bulunmamaktadır.", ContentAlignment.TopCenter, Color.Gray);
+            if (i < 1)
+            {
+                ilan_sayfaBilgi.Text = "Herhangi bir veri bulunmamaktadır";
+                labelYap(new Size(617, 50), new Point(0, 35), "lbl_error", "Herhangi bir veri bulunmamaktadır", ContentAlignment.TopCenter, Color.Gray);
+            }
             else listele(rprsyf, raporsayfalari);
             label6.Text = raporsayfalari.Count + " Sonuç";
             panel8.Visible = true;

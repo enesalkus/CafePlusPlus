@@ -31,7 +31,6 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Giris));
             this.SagPanel = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
             this.SifreOnizlemesi = new System.Windows.Forms.TextBox();
             this.Kutu4 = new System.Windows.Forms.PictureBox();
             this.Kutu3 = new System.Windows.Forms.PictureBox();
@@ -62,7 +61,6 @@
             this.SagPanel.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("SagPanel.BackgroundImage")));
             this.SagPanel.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.SagPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.SagPanel.Controls.Add(this.button1);
             this.SagPanel.Controls.Add(this.SifreOnizlemesi);
             this.SagPanel.Controls.Add(this.Kutu4);
             this.SagPanel.Controls.Add(this.Kutu3);
@@ -76,16 +74,6 @@
             this.SagPanel.Name = "SagPanel";
             this.SagPanel.Size = new System.Drawing.Size(431, 540);
             this.SagPanel.TabIndex = 6;
-            // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(343, 504);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 4;
-            this.button1.Text = "Sıfırla";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // SifreOnizlemesi
             // 
@@ -308,7 +296,6 @@
         private System.Windows.Forms.Panel SolPanel;
         private System.Windows.Forms.Label Hoşgeldin;
         private System.Windows.Forms.PictureBox Gif;
-        private System.Windows.Forms.Button button1;
     }
 }
 

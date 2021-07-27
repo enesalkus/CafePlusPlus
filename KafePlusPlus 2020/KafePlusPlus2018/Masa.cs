@@ -498,6 +498,37 @@ namespace KafePlusPlus2019
                         icerik = nick + "|" + yicerik;
                     }
 
+                    Dictionary<string, string> elemanlar = new Dictionary<string, string>();
+                    for (int i = 0; i < ListSiparis.Items.Count; i++)
+                    {
+                        string[] uisimli = ListSiparis.Items[i].Text.Split('=');
+                        string uisim = ListSiparis.Items[i].Text;
+                        if (uisimli.Length > 1) uisim = uisimli[1];
+                        RedisValue rv = bag.HashGet("Urunler", uisim);
+                        string cihaz = rv.ToString().Split(';')[2];
+                        if (cihaz == "Varsayılan")
+                            cihaz = bag.HashGet("Kategoriler", rv.ToString().Split(';')[3]).ToString().Split(';')[1];
+                        if (!bag.HashGet("Adisyonlar", cihaz).HasValue)
+                        {
+                            foreach (var item in bag.HashGetAll("Adisyonlar"))
+                            { cihaz = item.Name; break; }
+                        }
+                        if (!elemanlar.ContainsKey(cihaz))
+                            elemanlar.Add(cihaz, ListSiparis.Items[i].Text);
+                        else elemanlar[cihaz] += ";" + ListSiparis.Items[i].Text;
+                    }
+
+
+                    //try
+                    //{
+                    //    Adisyon.printFont = new Font("Lucida Console", 9);
+                    //    PrintDocument pd = new PrintDocument();
+                    //    pd.PrinterSettings.PrinterName = "XP-80C";
+                    //    pd.PrintPage += new PrintPageEventHandler(Adisyon.pd_PrintPage);
+                    //    pd.Print();
+                    //}
+                    //catch { }
+
 
                     DateTime zaman = Convert.ToDateTime(DateTime.Now.Day + "." + DateTime.Now.Month + "." + DateTime.Now.Year + " " + DateTime.Now.Hour + ":" + DateTime.Now.Minute);
                     string[] veris = bag.HashGet("Masalar", Genel.MasaNo).ToString().Split(';');
@@ -720,8 +751,9 @@ namespace KafePlusPlus2019
             string[] veri = bag.HashGet("Masalar", Genel.MasaNo).ToString().Split(';');
             DateTime simdi = DateTime.Now;  DateTime acls = Convert.ToDateTime(veri[0]);
             string zaman = (simdi - acls).Hours + ":" + (simdi - acls).Minutes + ":" + (simdi - acls).Seconds;
-            string kayit = Genel.MasaNo + ";" + veri[3] + ";" + Genel.AdSoyad + ";" + AnaMenu.kul_id + ";" + toplam + ";" + zaman + ";" + DateTime.Now + ";" + (KartIleOdeme.Checked ? "1" : "0") + ";";
-            //bag.ListLeftPush("Rapor", kayit);
+            string kayit = Genel.MasaNo + ";" + veri[3] + ";" + Genel.AdSoyad + ";" + AnaMenu.kul_id + ";" + toplam + ";" + zaman + ";" + (KartIleOdeme.Checked ? "1" : "0") + ";" + odemeNotu.Text;
+            bag.HashSet("Rapor", DateTime.Now.ToString(), kayit);
+
             if (Genel.MasaNo.Contains("Ortak Masa")) Fonksiyon.omAyir(Genel.MasaNo);
             else bag.HashSet("Masalar", Genel.MasaNo, ";;;");
             MessageBox.Show("Hesap ödendi ve masa kapatıldı!", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Information); this.Close();
@@ -735,11 +767,7 @@ namespace KafePlusPlus2019
                 pd.PrinterSettings.PrinterName = "XP-80C";
                 pd.PrintPage += new PrintPageEventHandler(Adisyon.pd_PrintPage);
                 pd.Print();
-            }
-            catch
-            {
-                //MessageBox.Show(ex.Message);
-            }
+            } catch { }
 
 
             //} catch { MessageBox.Show("Ödeme yapılırken bir sorun oluştu!" + Genel.Destek + "\n\nHata Kodu: 311", Genel.Prefix, MessageBoxButtons.OK, MessageBoxIcon.Warning); this.Close(); }

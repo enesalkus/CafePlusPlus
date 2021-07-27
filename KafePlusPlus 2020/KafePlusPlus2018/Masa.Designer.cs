@@ -78,7 +78,7 @@
             this.HesapTutarı = new System.Windows.Forms.Label();
             this.OdemeSecenekleri = new System.Windows.Forms.GroupBox();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.richTextBox1 = new System.Windows.Forms.RichTextBox();
+            this.odemeNotu = new System.Windows.Forms.RichTextBox();
             this.label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.Adet0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Adet9)).BeginInit();
@@ -859,7 +859,7 @@
             this.panel2.AutoScroll = true;
             this.panel2.BackColor = System.Drawing.Color.Transparent;
             this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel2.Controls.Add(this.richTextBox1);
+            this.panel2.Controls.Add(this.odemeNotu);
             this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.OdemeYap);
             this.panel2.Controls.Add(this.HesapTutarı);
@@ -871,17 +871,17 @@
             this.panel2.TabIndex = 19;
             this.panel2.Visible = false;
             // 
-            // richTextBox1
+            // odemeNotu
             // 
-            this.richTextBox1.BackColor = System.Drawing.Color.White;
-            this.richTextBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.richTextBox1.ForeColor = System.Drawing.Color.Teal;
-            this.richTextBox1.Location = new System.Drawing.Point(320, 93);
-            this.richTextBox1.MaxLength = 1000;
-            this.richTextBox1.Name = "richTextBox1";
-            this.richTextBox1.Size = new System.Drawing.Size(226, 128);
-            this.richTextBox1.TabIndex = 16;
-            this.richTextBox1.Text = "";
+            this.odemeNotu.BackColor = System.Drawing.Color.White;
+            this.odemeNotu.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.odemeNotu.ForeColor = System.Drawing.Color.Teal;
+            this.odemeNotu.Location = new System.Drawing.Point(320, 93);
+            this.odemeNotu.MaxLength = 1000;
+            this.odemeNotu.Name = "odemeNotu";
+            this.odemeNotu.Size = new System.Drawing.Size(226, 128);
+            this.odemeNotu.TabIndex = 16;
+            this.odemeNotu.Text = "";
             // 
             // label2
             // 
@@ -994,7 +994,7 @@
         private System.Windows.Forms.CheckBox adisyonBilgi;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label hgLabel;
-        private System.Windows.Forms.RichTextBox richTextBox1;
+        private System.Windows.Forms.RichTextBox odemeNotu;
         private System.Windows.Forms.Label label2;
     }
 }
