@@ -14,7 +14,7 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <TargetFrameworkProfile />
     <IsWebBootstrapper>false</IsWebBootstrapper>
-    <PublishUrl>C:\Users\NS\Desktop\cikis\</PublishUrl>
+    <PublishUrl>C:\Users\NS\Desktop\Çıkış\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
     <UpdateEnabled>false</UpdateEnabled>
@@ -122,6 +122,12 @@
     <Compile Include="Ayarlar.Designer.cs">
       <DependentUpon>Ayarlar.cs</DependentUpon>
     </Compile>
+    <Compile Include="Baglanti.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Baglanti.Designer.cs">
+      <DependentUpon>Baglanti.cs</DependentUpon>
+    </Compile>
     <Compile Include="CheckBoxUC.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -189,6 +195,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Ayarlar.resx">
       <DependentUpon>Ayarlar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Baglanti.resx">
+      <DependentUpon>Baglanti.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CheckBoxUC.resx">
       <DependentUpon>CheckBoxUC.cs</DependentUpon>

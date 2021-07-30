@@ -4,13 +4,16 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.OleDb;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using KafePlusPlus2020;
 using StackExchange.Redis;
 
 namespace KafePlusPlus2019
@@ -18,11 +21,13 @@ namespace KafePlusPlus2019
     public partial class Giris : Form
     {
         public Giris() {
-            InitializeComponent(); this.Text += Genel.Prefix;
+            Genel.conString = Kontrol.redisBilgiKontrol().Split(';')[0] + ",password=" + Kontrol.redisBilgiKontrol().Split(';')[1];
+            Genel.dbID = byte.Parse(Kontrol.redisBilgiKontrol().Split(';')[2]);
+            InitializeComponent();
+            this.Text += Genel.Prefix;
         }
 
-        static readonly ConnectionMultiplexer muxer = ConnectionMultiplexer.Connect(Genel.conString);
-        IDatabase bag = muxer.GetDatabase(Genel.dbID);
+
 
         int loading = 0;
 
@@ -94,7 +99,7 @@ namespace KafePlusPlus2019
                     string numara = "";
                     if (p.Tag.ToString() == "Kutu1") { Kutu1.Image = KutuResimleri.Images[0]; numara = "1"; }
                     else if (p.Tag.ToString() == "Kutu2") { Kutu2.Image = KutuResimleri.Images[0]; numara = "2"; }
-                    else if (p.Tag.ToString() == "Kutu3") { Kutu3.Image = KutuResimleri.Images[0]; numara = "3"; }
+                    else if (p.Tag.ToString() == "Kutu3") { Kutu3.Image =   KutuResimleri.Images[0]; numara = "3"; }
                     else if (p.Tag.ToString() == "Kutu4") { Kutu4.Image = KutuResimleri.Images[0]; numara = "4"; }
                     SifreOnizlemesi.Text += numara;
                     if (SifreOnizlemesi.TextLength > 3)
@@ -103,6 +108,8 @@ namespace KafePlusPlus2019
                         Cursor.Current = Cursors.WaitCursor;
                         try
                         {
+                            ConnectionMultiplexer muxer = ConnectionMultiplexer.Connect(Kontrol.redisBilgiKontrol().Split(';')[0] + ",password=" + Kontrol.redisBilgiKontrol().Split(';')[1]);
+                            IDatabase bag = muxer.GetDatabase(byte.Parse(Kontrol.redisBilgiKontrol().Split(';')[2]));
                             foreach (var item in bag.HashGetAll("Yonetim"))
                             {
                                 if (SifreOnizlemesi.Text == item.Name)
@@ -131,7 +138,6 @@ namespace KafePlusPlus2019
 
         private void Giris_Load(object sender, EventArgs e)
         {
-            
         }
 
         private void SolPanel_Paint(object sender, PaintEventArgs e)
@@ -139,5 +145,13 @@ namespace KafePlusPlus2019
 
         }
 
+        private void Giris_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == 13)
+            {
+                Baglanti bgln = new Baglanti();
+                bgln.ShowDialog();
+            }
+        }
     }
 }

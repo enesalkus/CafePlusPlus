@@ -1,16 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<!--KafePlusPlus 2020 by Algoritech-->
+<!--CafePlusPlus by Enes Alkuş-->
 <Ayarlar>
   <GenelAyarlar>
     <KafeAdi></KafeAdi>
-    <KafeIsim>Liva</KafeIsim>
+    <KafeIsim>CafePlusPlus</KafeIsim>
     <KafeLogo>C:\Users\NS\Enes Alkuş Logo\logo1.png</KafeLogo>
     <KafeLogoYol>C:\Users\NS\Enes Alkuş Logo\logo1.png</KafeLogoYol>
-    <MasaBoyutlari>x90</MasaBoyutlari>
+    <MasaBoyutlari>x72</MasaBoyutlari>
     <AracCubugu>On</AracCubugu>
     <SifresizMasa>On</SifresizMasa>
     <EkranKlavyesi>On</EkranKlavyesi>
     <UrunIkonlari>On</UrunIkonlari>
-    <UyariSuresi>15 dakika</UyariSuresi>
+    <UyariSuresi>20 dakika</UyariSuresi>
+    <RedisIP>127.0.0.1:6370</RedisIP>
+    <RedisSifre>enes123</RedisSifre>
+    <RedisID>1</RedisID>
   </GenelAyarlar>
 </Ayarlar>

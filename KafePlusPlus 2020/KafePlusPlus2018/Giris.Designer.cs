@@ -266,6 +266,7 @@
             this.Text = "Giriş - ";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.Giris_FormClosed);
             this.Load += new System.EventHandler(this.Giris_Load);
+            this.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.Giris_KeyPress);
             this.SagPanel.ResumeLayout(false);
             this.SagPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Kutu4)).EndInit();

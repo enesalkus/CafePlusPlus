@@ -18,10 +18,10 @@ namespace KafePlusPlus2019
             XmlTextWriter ayarlar = new XmlTextWriter(Genel.Ayarlar, System.Text.UTF8Encoding.UTF8);
             ayarlar.Formatting = Formatting.Indented;
             ayarlar.WriteStartDocument();
-            ayarlar.WriteComment("KafePlusPlus 2020 by Algoritech");
+            ayarlar.WriteComment("CafePlusPlus by Enes Alkuş");
             ayarlar.WriteStartElement("Ayarlar"); ayarlar.WriteStartElement("GenelAyarlar");
-            ayarlar.WriteElementString("KafeAdi", "KafePlusPlus 2020");
-            ayarlar.WriteElementString("KafeIsim", "KafePlusPlus 2020");
+            ayarlar.WriteElementString("KafeAdi", "CafePlusPlus");
+            ayarlar.WriteElementString("KafeIsim", "CafePlusPlus");
             ayarlar.WriteElementString("KafeLogo", "");
             ayarlar.WriteElementString("KafeLogoYol", @"C:\");
             ayarlar.WriteElementString("MasaBoyutlari", "x72");
@@ -30,6 +30,10 @@ namespace KafePlusPlus2019
             ayarlar.WriteElementString("EkranKlavyesi", "On");
             ayarlar.WriteElementString("UrunIkonlari", "On");
             ayarlar.WriteElementString("UyariSuresi", "20 dakika");
+            ayarlar.WriteElementString("RedisIP", "127.0.0.1:6379");
+            ayarlar.WriteElementString("RedisSifre", "enes123");
+            ayarlar.WriteElementString("RedisID", "1");
+            ayarlar.WriteElementString("Surum", "29072021_cpp");
             ayarlar.WriteEndElement(); ayarlar.WriteEndElement();
             ayarlar.WriteEndDocument(); ayarlar.Close();
         }
@@ -45,6 +49,37 @@ namespace KafePlusPlus2019
             } catch { xmlOlustur(); }
             return durum;
         }
+
+        public static string surumKontrol()
+        {
+            string bilgi = "";
+            if (!(File.Exists(Genel.Ayarlar))) xmlOlustur();
+            try
+            {
+                veri.Load(Genel.Ayarlar);
+                XmlNodeList liste = veri.GetElementsByTagName("Surum");
+                bilgi = liste[0].InnerXml;
+            }
+            catch { xmlOlustur(); }
+            return bilgi;
+        }
+
+        public static string redisBilgiKontrol()
+        {
+            string bilgi = "";
+            if (!(File.Exists(Genel.Ayarlar))) xmlOlustur();
+            try
+            {
+                veri.Load(Genel.Ayarlar);
+                XmlNodeList liste = veri.GetElementsByTagName("RedisIP");
+                XmlNodeList liste2 = veri.GetElementsByTagName("RedisSifre");
+                XmlNodeList liste3 = veri.GetElementsByTagName("RedisID");
+                bilgi = liste[0].InnerXml + ";" + liste2[0].InnerXml + ";" + liste3[0].InnerXml;
+            }
+            catch { xmlOlustur(); }
+            return bilgi;
+        }
+
         public static bool urunIkonlariKontrol()
         {
             bool durum = false;
@@ -162,6 +197,37 @@ namespace KafePlusPlus2019
                 } doc.Save(Genel.Ayarlar);
             } catch { xmlOlustur(); }
         }
+
+        public static void redisBilgi(string ip, string sifre, string dbid)
+        {
+            if (!(File.Exists(Genel.Ayarlar))) xmlOlustur(); try
+            {
+                XDocument doc = XDocument.Load(Genel.Ayarlar);
+                foreach (XElement cell in doc.Element("Ayarlar").Elements("GenelAyarlar"))
+                {
+                    cell.Element("RedisIP").Value = ip;
+                    cell.Element("RedisSifre").Value = sifre;
+                    cell.Element("RedisID").Value = dbid;
+                }
+                doc.Save(Genel.Ayarlar);
+            }
+            catch { xmlOlustur(); }
+        }
+
+        public static void surumBilgi(string surum)
+        {
+            if (!(File.Exists(Genel.Ayarlar))) xmlOlustur(); try
+            {
+                XDocument doc = XDocument.Load(Genel.Ayarlar);
+                foreach (XElement cell in doc.Element("Ayarlar").Elements("GenelAyarlar"))
+                {
+                    cell.Element("RedisIP").Value = surum;
+                }
+                doc.Save(Genel.Ayarlar);
+            }
+            catch { xmlOlustur(); }
+        }
+
         public static void urunIkonlari(bool durum)
         {
             if (!(File.Exists(Genel.Ayarlar))) xmlOlustur();
