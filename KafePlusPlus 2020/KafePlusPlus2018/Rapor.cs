@@ -608,7 +608,7 @@ namespace KafePlusPlus2020
             raporsayfalari.Clear();
             rprsyf = 1;
             ilan_sayfa.Text = rprsyf.ToString();
-            DateTime sTarih = dateTimePicker1.Value; int j = 0, i = 0;
+            DateTime sTarih = dateTimePicker2.Value; int j = 0, i = 0;
             panel8.Controls.Clear(); lblY = 3;
             foreach (var item in rapor)
             {
