@@ -16,6 +16,7 @@ using System.Xml;
 using System.Xml.Linq;
 using StackExchange.Redis;
 using System.Drawing.Printing;
+using System.Net;
 
 namespace KafePlusPlus2019
 {
@@ -39,15 +40,15 @@ namespace KafePlusPlus2019
             {
                 ekranKlavyesiCheck.Image = checkBox.Images[0]; ekranKlavyesiCheck.Tag = "On";
                 ekranKlavyesiCheck1.Text = "Açık";
-                ekranKlavyesiAc.Visible = true;
-                ekranKlavyesiKapat.Visible = true;
+                ekPanel.Visible = true;
             }
             else if (Kontrol.ekranKlavyesiKontrol() == false)
             {
                 ekranKlavyesiCheck.Image = checkBox.Images[1]; ekranKlavyesiCheck.Tag = "Off";
                 ekranKlavyesiCheck1.Text = "Kapalı";
-                ekranKlavyesiAc.Visible = false;
-                ekranKlavyesiKapat.Visible = false;
+                surum.Location = new Point(surum.Location.X, surum.Location.Y + 50);
+                surumBilgi.Location = new Point(surumBilgi.Location.X, surumBilgi.Location.Y + 50);
+                ekPanel.Visible = false;
             }
             if (Kontrol.urunIkonlariKontrol() == true)
             {
@@ -135,7 +136,17 @@ namespace KafePlusPlus2019
 
         private void Ayarlar_Load(object sender, EventArgs e)
         {
-            surum.Text = "Sürümü : " + bag.StringGet("Surum");
+            surum.Text = "Sürümü : " + Genel.surum;
+            if (Genel.surumBilgi == false)
+            {
+                surumBilgi.ForeColor = Color.FromArgb(249, 48, 65);
+                surumBilgi.Text = "Güncelleme Gerekli";
+            }
+            else
+            {
+                surumBilgi.ForeColor = Color.SpringGreen;
+                surumBilgi.Text = "Sürümünüz Güncel";
+            }
             kafeAdi.Text = Kontrol.kafeIsimCek();
             kafeLogoYol.Text = Kontrol.kafeLogoYolCek();
             try { kafeLogoPrev.Image = Image.FromFile(Kontrol.kafeLogoYolCek()); } catch { }
@@ -168,8 +179,9 @@ namespace KafePlusPlus2019
                     else if (pb.Name.ToString() == "ekranKlavyesiCheck")
                     {
                         ekranKlavyesiCheck1.Text = "Açık";
-                        ekranKlavyesiAc.Visible = true;
-                        ekranKlavyesiKapat.Visible = true;
+                        surum.Location = new Point(surum.Location.X, surum.Location.Y - 50);
+                        surumBilgi.Location = new Point(surumBilgi.Location.X, surumBilgi.Location.Y - 50);
+                        ekPanel.Visible = true;
                         Kontrol.ekranKlavyesi(true);
                     }
                     else if (pb.Name.ToString() == "urunIkonlariCheck")
@@ -227,8 +239,9 @@ namespace KafePlusPlus2019
                     else if (pb.Name.ToString() == "ekranKlavyesiCheck")
                     {
                         ekranKlavyesiCheck1.Text = "Kapalı";
-                        ekranKlavyesiAc.Visible = false;
-                        ekranKlavyesiKapat.Visible = false;
+                        surum.Location = new Point(surum.Location.X, surum.Location.Y + 50);
+                        surumBilgi.Location = new Point(surumBilgi.Location.X, surumBilgi.Location.Y + 50);
+                        ekPanel.Visible = false;
                         Kontrol.ekranKlavyesi(false);
                     }
                     else if (pb.Name.ToString() == "urunIkonlariCheck")

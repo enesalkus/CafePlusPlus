@@ -34,6 +34,7 @@ namespace KafePlusPlus2019
                 string[] data = client.DownloadString(url).Split(';');
                 if (Genel.surum != data[0])
                 {
+                    Genel.surumBilgi = false;
                     DialogResult dr = MessageBox.Show("CafePlusPlus için yeni bir güncelleme mevcut.\nGüncelleme yapmak ister misiniz?", "CafePlusPlus", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                     if (dr == DialogResult.Yes)
                     {
@@ -45,7 +46,7 @@ namespace KafePlusPlus2019
                         baslat();
                     }
                 }
-                else baslat();
+                else { Genel.surumBilgi = true; baslat(); }
             }
             catch { baslat(); }
 

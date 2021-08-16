@@ -11,7 +11,7 @@
     <SifresizMasa>On</SifresizMasa>
     <EkranKlavyesi>On</EkranKlavyesi>
     <UrunIkonlari>On</UrunIkonlari>
-    <UyariSuresi>20 dakika</UyariSuresi>
+    <UyariSuresi>Kapalı</UyariSuresi>
     <RedisIP>127.0.0.1:6379</RedisIP>
     <RedisSifre></RedisSifre>
     <RedisID>1</RedisID>
