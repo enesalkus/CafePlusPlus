@@ -628,7 +628,7 @@ namespace KafePlusPlus2019
             }
             kIsim.Clear();
             uFiyat.Clear();
-            masaCihaz.SelectedIndex = 0;
+            if(masaCihaz.Items.Count > 0) masaCihaz.SelectedIndex = 0;
             secilenUrun = "";
         }
 
@@ -860,7 +860,7 @@ namespace KafePlusPlus2019
                 dataGridView2.Rows[index].Cells[0].Value = item.Name;
                 dataGridView2.Rows[index].Cells[1].Value = item.Value;
             }
-            dataGridView2.Rows[0].Selected = false;
+            if(dataGridView2.Rows.Count > 0) dataGridView2.Rows[0].Selected = false;
         }
 
         private void adisyonKaydet_Click(object sender, EventArgs e)

@@ -23,7 +23,7 @@ namespace KafePlusPlus2019
         public static string Ayarlar = Application.StartupPath + "\\ayarlar.xml";
         //185.255.93.52 127.0.0.1
         public static string conString = "127.0.0.1:6379,password=";
-        public static byte dbID = 1;
+        public static byte dbID = 0;
         public static string surum = "290721_cpp23423";
         public static bool surumBilgi = true;
     }
