@@ -2,16 +2,16 @@
 <!--CafePlusPlus by Enes Alkuş-->
 <Ayarlar>
   <GenelAyarlar>
-    <KafeAdi></KafeAdi>
-    <KafeIsim>CafePlusPlus</KafeIsim>
-    <KafeLogo>C:\Users\NS\Enes Alkuş Logo\logo1.png</KafeLogo>
-    <KafeLogoYol>C:\Users\NS\Enes Alkuş Logo\logo1.png</KafeLogoYol>
-    <MasaBoyutlari>x72</MasaBoyutlari>
+    <KafeAdi>CafePlusPlus 2021</KafeAdi>
+    <KafeIsim>otuz bir</KafeIsim>
+    <KafeLogo></KafeLogo>
+    <KafeLogoYol>E:\polonya yedek\NS\apolyum logo\apolyum-logo-transparent-5.png</KafeLogoYol>
+    <MasaBoyutlari>x80</MasaBoyutlari>
     <AracCubugu>On</AracCubugu>
     <SifresizMasa>On</SifresizMasa>
     <EkranKlavyesi>On</EkranKlavyesi>
     <UrunIkonlari>On</UrunIkonlari>
-    <UyariSuresi>Kapalı</UyariSuresi>
+    <UyariSuresi>10 dakika</UyariSuresi>
     <RedisIP>127.0.0.1:6379</RedisIP>
     <RedisSifre></RedisSifre>
     <RedisID>0</RedisID>
